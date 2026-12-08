@@ -1,5 +1,23 @@
 # Local knowledge documents
 
+## Bundled reviewed material
+
+Nine source-linked project summaries are enabled alongside the four CDC excerpts.
+They cover WHO awareness, India's AMR plans, ASHA roles and communication, and
+selected Indian research findings. See [REVIEW.md](REVIEW.md) for the exact scope,
+source locations and six catalogue entries that remain excluded. These summaries
+are AI-assisted paraphrases, not verbatim publisher text or full-PDF approvals.
+Generated activities and translations still require ASHA review.
+
+No download or local approval edit is needed to use the bundled summaries. Their
+SHA-256 values in `sources.seed.json` bind approval to the reviewed text. An edited
+summary is excluded with an import error until reviewed again and its hash updated.
+For a local opt-out, use the exact `reviewed-...` ID with `approved: false` in
+`sources.json`. Downloads retain their original catalogue IDs and stay unapproved,
+so they cannot silently replace a reviewed summary.
+
+## Adding other documents
+
 Put source files in `backend/knowledge/documents/`. Supported files are PDF,
 Markdown, and plain text. Copy `sources.example.json` to `sources.json`, then add
 one manifest entry per document. Keep `approved` set to `false` until a human has
@@ -56,3 +74,4 @@ manifest and referenced file modification times on requests and refreshes its
 in-process index when they change. To use the bundled official sources, leave
 `sources.json` absent; local entries with the same ID override bundled entries,
 and an override with `approved: false` disables that bundled source.
+

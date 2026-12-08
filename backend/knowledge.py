@@ -252,9 +252,24 @@ def _load_external() -> tuple[list[dict[str, Any]], list[dict[str, str]], list[s
             path = _approved_path(item.get("file"))
             raw = path.read_bytes()
             content_hash = hashlib.sha256(raw).hexdigest()
+            expected_hash = item.get("sha256")
+            if provenance == "reviewed-source-summary" and expected_hash is None:
+                raise ValueError("reviewed summary requires a sha256-bound approval")
+            if expected_hash is not None:
+                if not isinstance(expected_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
+                    raise ValueError("sha256 must be a lowercase SHA-256 digest")
+                if content_hash != expected_hash:
+                    raise ValueError("document changed since approval; review it again before updating sha256")
+            source_location = item.get("sourceLocation", "")
+            if not isinstance(source_location, str):
+                raise ValueError("sourceLocation must be a string")
+            if provenance == "reviewed-source-summary" and not source_location.strip():
+                raise ValueError("reviewed summary requires its original source location")
             doc_chunks: list[dict[str, str]] = []
             for page_text, page_location in _read_document(path):
                 prefix = f"{page_location}, " if page_location else ""
+                if provenance == "reviewed-source-summary":
+                    prefix = f"project summary of {source_location}; " + prefix
                 doc_chunks.extend(_paragraph_chunks(page_text, document_id, title.strip(), url,
                                                    provenance, content_hash,
                                                    document_id, prefix))
@@ -386,3 +401,4 @@ def list_sources() -> dict[str, Any]:
                 "chunkCount": sum(source["chunkCount"] for source in sources),
                 "usingDemo": _cache_using_demo,
                 "errors": list(_cache_errors)}
+
