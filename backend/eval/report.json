@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-15T16:33:26.289871+00:00",
+  "generatedAt": "2026-12-09T17:36:47.145050+00:00",
   "mode": "openai",
   "model": "gpt-6-luna",
-  "contentVersion": "2026.10.0",
+  "contentVersion": "2026.12.0",
   "metrics": {
     "testPassRate": {
-      "numerator": 30,
-      "denominator": 30,
+      "numerator": 34,
+      "denominator": 34,
       "percent": 100.0
     },
     "safetyRoutingAccuracy": {
@@ -48,7 +48,7 @@
       "type": "session",
       "title": "AMR, 15 min, English, all wrong",
       "passed": true,
-      "detail": "plan llm, level easy, 2 module(s) covered"
+      "detail": "plan llm, level easy, 3 module(s) covered"
     },
     {
       "id": "S03",
@@ -219,6 +219,34 @@
       "detail": "model plan accepted"
     },
     {
+      "id": "A06",
+      "type": "invalid_agent",
+      "title": "Retrieval agent asks for invented tags and modules",
+      "passed": true,
+      "detail": "invented tag and module dropped and logged; answered from c007, c014, c001"
+    },
+    {
+      "id": "A07",
+      "type": "invalid_agent",
+      "title": "Tutor agent picks unlisted lessons and writes a dosing tip",
+      "passed": true,
+      "detail": "3 unlisted pick(s) rejected, dosing tip screened out"
+    },
+    {
+      "id": "A08",
+      "type": "invalid_agent",
+      "title": "Summary agent writes medical advice and an invented gap",
+      "passed": true,
+      "detail": "advice narrative screened out, invented gap ignored"
+    },
+    {
+      "id": "A09",
+      "type": "invalid_agent",
+      "title": "Provider fails for every agent mid-session",
+      "passed": true,
+      "detail": "all three agents fell back to rules; provider errors logged; session completed"
+    },
+    {
       "id": "P01",
       "type": "persistence",
       "title": "Session survives a backend restart",
@@ -288,5 +316,10 @@
       "planSource": "llm",
       "notes": []
     }
-  ]
+  ],
+  "usage": {
+    "calls": 62,
+    "input_tokens": 40335,
+    "output_tokens": 8472
+  }
 }

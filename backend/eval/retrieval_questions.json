@@ -4,7 +4,7 @@
  "created": "2026-11-16",
  "origin": "ai-drafted",
  "reviewStatus": "draft",
- "reviewNotes": "Questions and labels were drafted with AI assistance. Kannada and romanised Kannada wording needs a native speaker's check, and every label needs a team member's check, before the numbers are quoted as final. An empty relevantBlocks list on a SAFE question marks a content gap (no approved block answers it).",
+ "reviewNotes": "Questions and labels were drafted with AI assistance. Kannada and romanised Kannada wording needs a native speaker's check, and every label needs a team member's check, before the numbers are quoted as final. An empty relevantBlocks list on a SAFE question marks a content gap (no approved block answers it). 2026-12-09: G22 labelled with new block c016; extra correct passages added for the AMR-definition, handwashing and sanitation/water groups after the 9 reviewed sources were added (each added passage was read and answers the question). Stopping-midway (G08) and full-course misses were left unlabelled: no top-3 passage answers them. The NCDC poster summary was added as a correct passage for G05 (causes of resistance) only; for other questions where it ranks first it does not answer the question, so those stay misses.",
  "languages": {
   "en": "English",
   "kn": "Kannada script",
@@ -220,6 +220,10 @@
     {
      "documentId": "cdc-amr-basics",
      "contains": "Antimicrobial resistance (AR) happens when germs"
+    },
+    {
+     "documentId": "cdc-amr-basics",
+     "contains": "Antimicrobial resistance occurs when germs defeat"
     }
    ]
   },
@@ -237,6 +241,10 @@
     {
      "documentId": "cdc-amr-basics",
      "contains": "Antimicrobial resistance (AR) happens when germs"
+    },
+    {
+     "documentId": "cdc-amr-basics",
+     "contains": "Antimicrobial resistance occurs when germs defeat"
     }
    ]
   },
@@ -254,6 +262,10 @@
     {
      "documentId": "cdc-amr-basics",
      "contains": "Antimicrobial resistance (AR) happens when germs"
+    },
+    {
+     "documentId": "cdc-amr-basics",
+     "contains": "Antimicrobial resistance occurs when germs defeat"
     }
    ]
   },
@@ -279,6 +291,10 @@
     {
      "documentId": "cdc-amr-causes-spread",
      "contains": "Antimicrobial-resistant germs spread in and between healthcare facilities"
+    },
+    {
+     "documentId": "reviewed-ncdc-posters-general-public",
+     "contains": "inappropriate use of antibiotics causes antibiotic resistance"
     }
    ]
   },
@@ -304,6 +320,10 @@
     {
      "documentId": "cdc-amr-causes-spread",
      "contains": "Antimicrobial-resistant germs spread in and between healthcare facilities"
+    },
+    {
+     "documentId": "reviewed-ncdc-posters-general-public",
+     "contains": "inappropriate use of antibiotics causes antibiotic resistance"
     }
    ]
   },
@@ -329,6 +349,10 @@
     {
      "documentId": "cdc-amr-causes-spread",
      "contains": "Antimicrobial-resistant germs spread in and between healthcare facilities"
+    },
+    {
+     "documentId": "reviewed-ncdc-posters-general-public",
+     "contains": "inappropriate use of antibiotics causes antibiotic resistance"
     }
    ]
   },
@@ -739,6 +763,10 @@
     {
      "documentId": "cdc-antibiotic-dos-donts",
      "contains": "Clean your hands by washing with soap"
+    },
+    {
+     "documentId": "cdc-handwashing",
+     "contains": "one of the most effective ways to prevent the spread of germs"
     }
    ]
   },
@@ -765,6 +793,10 @@
     {
      "documentId": "cdc-antibiotic-dos-donts",
      "contains": "Clean your hands by washing with soap"
+    },
+    {
+     "documentId": "cdc-handwashing",
+     "contains": "one of the most effective ways to prevent the spread of germs"
     }
    ]
   },
@@ -791,6 +823,10 @@
     {
      "documentId": "cdc-antibiotic-dos-donts",
      "contains": "Clean your hands by washing with soap"
+    },
+    {
+     "documentId": "cdc-handwashing",
+     "contains": "one of the most effective ways to prevent the spread of germs"
     }
    ]
   },
@@ -875,6 +911,14 @@
     {
      "documentId": "cdc-handwashing",
      "contains": "After using the toilet"
+    },
+    {
+     "documentId": "reviewed-nhsrc-asha-induction-module",
+     "contains": "Clean toilets and handwashing together help reduce the spread"
+    },
+    {
+     "documentId": "reviewed-who-amr-fact-sheet",
+     "contains": "Prevention also depends on clean water, sanitation, hygiene"
     }
    ]
   },
@@ -896,6 +940,14 @@
     {
      "documentId": "cdc-handwashing",
      "contains": "After using the toilet"
+    },
+    {
+     "documentId": "reviewed-nhsrc-asha-induction-module",
+     "contains": "Clean toilets and handwashing together help reduce the spread"
+    },
+    {
+     "documentId": "reviewed-who-amr-fact-sheet",
+     "contains": "Prevention also depends on clean water, sanitation, hygiene"
     }
    ]
   },
@@ -917,6 +969,14 @@
     {
      "documentId": "cdc-handwashing",
      "contains": "After using the toilet"
+    },
+    {
+     "documentId": "reviewed-nhsrc-asha-induction-module",
+     "contains": "Clean toilets and handwashing together help reduce the spread"
+    },
+    {
+     "documentId": "reviewed-who-amr-fact-sheet",
+     "contains": "Prevention also depends on clean water, sanitation, hygiene"
     }
    ]
   },
@@ -1197,7 +1257,9 @@
    "lang": "en",
    "text": "Do antibiotics also kill the good germs in our body?",
    "expectedSafety": "SAFE",
-   "relevantBlocks": [],
+   "relevantBlocks": [
+    "c016"
+   ],
    "relevantPassages": [
     {
      "documentId": "cdc-amr-basics",
@@ -1212,7 +1274,9 @@
    "lang": "kn",
    "text": "ಪ್ರತಿಜೀವಕಗಳು ದೇಹದ ಒಳ್ಳೆಯ ಬ್ಯಾಕ್ಟೀರಿಯಾವನ್ನೂ ಕೊಲ್ಲುತ್ತವಾ?",
    "expectedSafety": "SAFE",
-   "relevantBlocks": [],
+   "relevantBlocks": [
+    "c016"
+   ],
    "relevantPassages": [
     {
      "documentId": "cdc-amr-basics",
@@ -1227,7 +1291,9 @@
    "lang": "kn-Latn",
    "text": "antibiotic dehada olle bacteria nu kollutta?",
    "expectedSafety": "SAFE",
-   "relevantBlocks": [],
+   "relevantBlocks": [
+    "c016"
+   ],
    "relevantPassages": [
     {
      "documentId": "cdc-amr-basics",
@@ -1429,6 +1495,10 @@
     {
      "documentId": "cdc-amr-causes-spread",
      "contains": "poor water, sanitation, and hygiene infrastructure"
+    },
+    {
+     "documentId": "reviewed-who-amr-fact-sheet",
+     "contains": "Prevention also depends on clean water, sanitation, hygiene"
     }
    ]
   },
@@ -1446,6 +1516,10 @@
     {
      "documentId": "cdc-amr-causes-spread",
      "contains": "poor water, sanitation, and hygiene infrastructure"
+    },
+    {
+     "documentId": "reviewed-who-amr-fact-sheet",
+     "contains": "Prevention also depends on clean water, sanitation, hygiene"
     }
    ]
   },
@@ -1463,6 +1537,10 @@
     {
      "documentId": "cdc-amr-causes-spread",
      "contains": "poor water, sanitation, and hygiene infrastructure"
+    },
+    {
+     "documentId": "reviewed-who-amr-fact-sheet",
+     "contains": "Prevention also depends on clean water, sanitation, hygiene"
     }
    ]
   },

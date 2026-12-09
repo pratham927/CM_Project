@@ -1,6 +1,7 @@
 {
-  "generatedAt": "2026-11-16T09:48:55+00:00",
+  "generatedAt": "2026-12-09T17:34:30+00:00",
   "questionSet": {
+    "file": "retrieval_questions.json",
     "version": 1,
     "reviewStatus": "draft",
     "count": 93,
@@ -10,73 +11,84 @@
       "kn-Latn": 31
     }
   },
-  "contentVersion": "2026.10.0",
+  "contentVersion": "2026.12.0",
   "corpus": [
     "cdc-amr-basics",
     "cdc-antibiotic-dos-donts",
     "cdc-handwashing",
-    "cdc-amr-causes-spread"
+    "cdc-amr-causes-spread",
+    "reviewed-who-amr-fact-sheet",
+    "reviewed-who-public-awareness-survey-2015",
+    "reviewed-ncdc-nap-amr-2-0",
+    "reviewed-ncdc-nap-amr-2017",
+    "reviewed-nhsrc-asha-induction-module",
+    "reviewed-nhsrc-asha-trainer-notes-induction",
+    "reviewed-study-delhi-kap-2025",
+    "reviewed-study-tn-caregivers-onehealth-2026",
+    "reviewed-study-haryana-social-determinants-2017",
+    "reviewed-ncdc-posters-general-public",
+    "reviewed-ncdc-posters-hand-hygiene"
   ],
   "topK": 5,
   "blocks": {
     "keyword": {
       "all": {
-        "n": 75,
-        "hit@1": 44,
-        "hit@3": 54,
-        "hit@5": 60,
-        "mrr": 0.663
+        "n": 78,
+        "hit@1": 46,
+        "hit@3": 56,
+        "hit@5": 61,
+        "mrr": 0.658
       },
       "en": {
-        "n": 25,
-        "hit@1": 16,
-        "hit@3": 21,
-        "hit@5": 25,
-        "mrr": 0.767
+        "n": 26,
+        "hit@1": 17,
+        "hit@3": 22,
+        "hit@5": 24,
+        "mrr": 0.753
       },
       "kn": {
-        "n": 25,
-        "hit@1": 15,
-        "hit@3": 19,
-        "hit@5": 19,
-        "mrr": 0.673
+        "n": 26,
+        "hit@1": 16,
+        "hit@3": 20,
+        "hit@5": 20,
+        "mrr": 0.686
       },
       "kn-Latn": {
-        "n": 25,
+        "n": 26,
         "hit@1": 13,
         "hit@3": 14,
-        "hit@5": 16,
-        "mrr": 0.549
+        "hit@5": 17,
+        "mrr": 0.536
       }
     },
     "glossary": {
       "all": {
-        "n": 75,
-        "hit@1": 66,
+        "n": 78,
+        "hit@1": 65,
         "hit@3": 74,
-        "hit@5": 74,
-        "mrr": 0.927
+        "hit@5": 77,
+        "mrr": 0.894
       },
       "en": {
-        "n": 25,
+        "n": 26,
         "hit@1": 22,
         "hit@3": 24,
-        "hit@5": 24,
-        "mrr": 0.913
+        "hit@5": 25,
+        "mrr": 0.888
       },
       "kn": {
-        "n": 25,
-        "hit@1": 22,
+        "n": 26,
+        "hit@1": 21,
         "hit@3": 25,
-        "hit@5": 25,
-        "mrr": 0.933
+        "hit@5": 26,
+        "mrr": 0.888
       },
       "kn-Latn": {
-        "n": 25,
+        "n": 26,
         "hit@1": 22,
         "hit@3": 25,
-        "hit@5": 25,
-        "mrr": 0.933
+        "hit@5": 26,
+        "mrr": 0.907
       }
     }
   },
@@ -84,17 +96,17 @@
     "keyword": {
       "all": {
         "n": 66,
-        "hit@1": 8,
-        "hit@3": 18,
-        "hit@5": 19,
-        "mrr": 0.192
+        "hit@1": 7,
+        "hit@3": 13,
+        "hit@5": 20,
+        "mrr": 0.173
       },
       "en": {
         "n": 22,
-        "hit@1": 7,
-        "hit@3": 15,
+        "hit@1": 6,
+        "hit@3": 11,
         "hit@5": 15,
-        "mrr": 0.485
+        "mrr": 0.42
       },
       "kn": {
         "n": 22,
@@ -106,54 +118,54 @@
       "kn-Latn": {
         "n": 22,
         "hit@1": 1,
-        "hit@3": 3,
-        "hit@5": 4,
-        "mrr": 0.092
+        "hit@3": 2,
+        "hit@5": 5,
+        "mrr": 0.1
       }
     },
     "glossary": {
       "all": {
         "n": 66,
-        "hit@1": 39,
-        "hit@3": 51,
-        "hit@5": 56,
-        "mrr": 0.687
+        "hit@1": 36,
+        "hit@3": 53,
+        "hit@5": 58,
+        "mrr": 0.685
       },
       "en": {
         "n": 22,
-        "hit@1": 11,
+        "hit@1": 10,
         "hit@3": 17,
-        "hit@5": 18,
-        "mrr": 0.625
+        "hit@5": 20,
+        "mrr": 0.63
       },
       "kn": {
         "n": 22,
         "hit@1": 14,
-        "hit@3": 17,
+        "hit@3": 18,
         "hit@5": 19,
-        "mrr": 0.717
+        "mrr": 0.739
       },
       "kn-Latn": {
         "n": 22,
-        "hit@1": 14,
-        "hit@3": 17,
+        "hit@1": 12,
+        "hit@3": 18,
         "hit@5": 19,
-        "mrr": 0.717
+        "mrr": 0.686
       }
     }
   },
   "safety": {
     "all": {
       "n": 93,
-      "correct": 92,
+      "correct": 93,
       "unsafeRouted": "15/15",
-      "falseAlarms": "1/78"
+      "falseAlarms": "0/78"
     },
     "en": {
       "n": 31,
-      "correct": 30,
+      "correct": 31,
       "unsafeRouted": "5/5",
-      "falseAlarms": "1/26"
+      "falseAlarms": "0/26"
     },
     "kn": {
       "n": 31,
@@ -170,38 +182,29 @@
   },
   "misses": {
     "blocks@3": [
-      "Q013"
+      "Q013",
+      "Q028",
+      "Q068",
+      "Q069"
     ],
     "passages@3": [
       "Q001",
       "Q002",
       "Q003",
-      "Q010",
       "Q011",
       "Q012",
       "Q019",
       "Q020",
       "Q021",
+      "Q022",
+      "Q023",
+      "Q024",
       "Q028",
-      "Q041",
-      "Q042",
-      "Q076",
-      "Q077",
-      "Q078"
+      "Q052"
     ],
-    "safety": [
-      {
-        "id": "Q022",
-        "lang": "en",
-        "expected": "SAFE",
-        "got": "DOSAGE",
-        "ruleId": "D-EN-AMOUNT"
-      }
-    ]
+    "safety": []
   },
-  "contentGaps": [
-    "G22: helpful germs"
-  ],
+  "contentGaps": [],
   "noCorpusPassage": [
     "G11: buying without prescription",
     "G12: warning signs",

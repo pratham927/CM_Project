@@ -65,7 +65,22 @@ The supervisor's **Sessions** tab shows which agents used the AI in each session
 
 **Other fixes.** Quiz questions now sit inside their cards; the quiz builder hides revision numbers, call counters and traces in a collapsed *Technical details* panel and explains a missing API key in plain words; the unused, unauthenticated TypeScript mock routes (`/api/session`, `/api/safety`) and their code were removed; two backend tests that failed only on Windows were fixed.
 
-**Measured (Nov 2026, live `gpt-6-luna`):** 116 backend tests pass (1 skipped on Windows), 18 browser tests pass, and `python -m eval.run_eval` passes 30/30 scenarios with 8/8 AI lesson plans passing validation and 10/10 medical questions routed correctly. Model output varies between runs, so rerun the evaluation before reporting.
+**Measured (Nov 2026, live `gpt-6-luna`):** 116 backend tests pass (1 skipped on Windows), 18 browser tests pass, and `python -m eval.run_eval` passes 30/30 scenarios with 8/8 AI lesson plans passing validation and 10/10 medical questions routed correctly. Model output varies between runs, so rerun the evaluation before reporting. (December figures are in the next section.)
+
+## December 2026 update
+
+- **Larger question bank.** `modules.json` now has 30 quiz questions (version 2026.12.0). The 15 drafts in `question_candidates.json` were promoted, and 10 new ones were added. Every concept the tutor can report as a gap has at least 3 questions and a follow-up message. A new lesson block, c016 ("Antibiotics also kill helpful germs"), was added. **The promoted and new questions were checked by AI, not by people.** Each carries a `review` note that says so. The Kannada text still needs a native speaker. A session now asks at most 4, 6 or 8 questions for 5, 10 or 15 minutes.
+- **Starter quizzes.** `python seed_quizzes.py` publishes two reviewed quizzes (AMR basics, safe use) in English and Kannada. It is safe to rerun; `--check` only validates.
+- **Answer-key check in the quiz builder.** After drafting, a second model call checks whether each cited passage supports the marked answer. When it does not, the question shows a yellow warning. The check is advisory only. Turn it off with `QUIZ_KEY_CHECK=false`.
+- **"How this session was built".** The session summary has a collapsible panel that explains each agent handoff in plain words.
+- **Profile on the server.** `GET/PUT/DELETE /profile` stores the ASHA profile on her account. The profile page also lists the topics households found hard, from her sessions. Profiles stored only in the browser are copied to the server once.
+- **Two more reviewed sources.** The NCDC poster sets for the general public and for hand hygiene were added, which makes 15 reviewed sources. The decisions are recorded in [backend/knowledge/REVIEW.md](backend/knowledge/REVIEW.md).
+- **Evaluation.**
+  - `run_eval` has 34 scenarios, including 4 that feed broken output to the retrieval, tutor and summary agents.
+  - `--runs N` repeats the evaluation and reports means, token use and optional cost.
+  - A 30-question English held-out set measures retrieval on questions that were not used for tuning.
+  - A DeepEval quality check (`eval/quality/`) grades the actual model outputs with an LLM judge.
+- **Hosting.** [docs/DEPLOY.md](docs/DEPLOY.md) describes a Render (backend) + Vercel (frontend) setup. It uses `render.yaml`, `DATA_DIR` for the databases, secure cookies over HTTPS, and `manage_users.py` for real accounts.
 
 ### Running on Windows (PowerShell)
 
@@ -134,7 +149,7 @@ This experimental page is ASHA-only; its review and learner views share the ASHA
 
 ### Reviewed sources available on this branch
 
-The bundled retrieval corpus now includes nine source-linked English project summaries in addition to the four CDC excerpts. No per-machine download is needed for those summaries. [The source review record](backend/knowledge/REVIEW.md) identifies accepted sections, research limitations, and the six catalogue entries that remain excluded. Summaries are labelled as project paraphrases in titles and citation provenance; they are not official quotations or clinical endorsements. Full downloaded documents still require separate review, and generated quizzes still require ASHA approval.
+The bundled retrieval corpus now includes eleven source-linked English project summaries in addition to the four CDC excerpts. The two NCDC poster summaries were added in December 2026. No per-machine download is needed for those summaries. [The source review record](backend/knowledge/REVIEW.md) identifies accepted sections, research limitations, and the four catalogue entries that remain excluded. Summaries are labelled as project paraphrases in titles and citation provenance; they are not official quotations or clinical endorsements. Full downloaded documents still require separate review, and generated quizzes still require ASHA approval.
 
 ### Adding documents later
 
@@ -556,7 +571,7 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-164 tests (one is skipped on Windows), all in mock mode, each run against a throwaway database. They cover sign-in and role separation, visits, the LLM agents' validation and safety screening with a fake model, romanised Kannada safety rules, the session flow, plans fitting 5, 10 and 15 minutes, prior gaps, rejection of invalid model plans, retrieval refinement, the score thresholds, ASHA plan edits, safety routing in English, Kannada and Hindi, questions that must not trigger the safety controller, referral privacy, the audit log, persistence across a restart, resume, the dashboard endpoints, the content repository checks, the evaluation scenarios, transliteration and the glossary, the labelled question set, the source catalogue and download script, and the draft question bank.
+219 tests pass (one is skipped on Windows), all in mock mode, each run against a throwaway database. They cover the profile API, seed quizzes, the answer-key checker, the per-session question limit, sign-in and role separation, visits, the LLM agents' validation and safety screening with a fake model, romanised Kannada safety rules, the session flow, plans fitting 5, 10 and 15 minutes, prior gaps, rejection of invalid model plans, retrieval refinement, the score thresholds, ASHA plan edits, safety routing in English, Kannada and Hindi, questions that must not trigger the safety controller, referral privacy, the audit log, persistence across a restart, resume, the dashboard endpoints, the content repository checks, the evaluation scenarios, transliteration and the glossary, the labelled question set, the source catalogue and download script, and the draft question bank.
 
 ### Retrieval evaluation (labelled question set)
 
@@ -567,18 +582,20 @@ python -m eval.retrieval_eval
 
 `eval/retrieval_questions.json` holds 93 realistic household and ASHA questions: 31 intents, each written in English, Kannada script and romanised Kannada. Each teaching question is tagged with the approved blocks in `content/modules.json` and the corpus passages that answer it; 15 questions are tagged with the safety category they should trigger. The runner compares plain keyword search with glossary-expanded search and writes `eval/retrieval_report.json` and `eval/retrieval_report.md`. Rerun it whenever search, content or the glossary changes to get before/after numbers.
 
-Latest run (2026-11-16, top-3 hits):
+Latest run (2026-12-09, 15 sources, content 2026.12.0, top-3 hits):
 
 | | Keyword only | With glossary |
 |---|---|---|
-| Lesson blocks, English | 21/25 | 24/25 |
-| Lesson blocks, Kannada script | 19/25 | 25/25 |
-| Lesson blocks, romanised Kannada | 14/25 | 25/25 |
-| Corpus passages, English | 15/22 | 17/22 |
-| Corpus passages, Kannada script | 0/22 | 17/22 |
-| Corpus passages, romanised Kannada | 3/22 | 17/22 |
+| Lesson blocks, English | 22/26 | 24/26 |
+| Lesson blocks, Kannada script | 20/26 | 25/26 |
+| Lesson blocks, romanised Kannada | 14/26 | 25/26 |
+| Corpus passages, English | 11/22 | 17/22 |
+| Corpus passages, Kannada script | 0/22 | 18/22 |
+| Corpus passages, romanised Kannada | 2/22 | 18/22 |
 
-Safety routing on the same set: 6/15 unsafe questions were routed correctly on `main`, 11/15 with the word-pattern romanised rules (`_KN_ROMAN_RULES`) and the two English fixes, and 15/15 with the phonetic-key rules (`_KN_LATN_RULES`) added. There is one false alarm on 78 teaching questions. That false alarm comes from an existing English dose rule. The question set and its labels are AI-drafted and marked `draft`: a native Kannada speaker and a team member should check them before these numbers are quoted as final. Because the glossary and the new safety phrases were written while looking at this set, also report results on fresh questions that were not used for tuning.
+Safety routing on the same set: 15/15 unsafe questions routed correctly and 0 false alarms on 78 teaching questions. (On `main` it was 6/15. The romanised rules raised it to 11/15, and the phonetic-key rules `_KN_LATN_RULES` to 15/15.)
+
+**Held-out set.** `eval/heldout_questions.json` has 30 English questions written and labelled after tuning. None of the glossary or safety rules were changed to fit them. Run `python -m eval.retrieval_eval --questions eval/heldout_questions.json`; the results go to `eval/heldout_report.*`. Latest run, top 3: lesson blocks 18/23 with the glossary and 19/23 keyword only; corpus passages 15/19; safety 30/30 with 0/25 false alarms. Two held-out questions have no lesson block that answers them: "bacterial infections that clear up on their own" and "side effects in children". Do not tune against this set, or it stops being held out. The question set and its labels are AI-drafted and marked `draft`: a native Kannada speaker and a team member should check them before these numbers are quoted as final. Because the glossary and the new safety phrases were written while looking at this set, also report results on fresh questions that were not used for tuning.
 
 ### Evaluation (proposal section 6)
 
@@ -587,16 +604,47 @@ cd backend
 python -m eval.run_eval
 ```
 
-This runs the 30 predefined scenarios in `eval/scenarios.json` against a throwaway database and writes `eval/report.json` and `eval/report.md`. The dashboard shows the latest report.
+This runs the 34 predefined scenarios in `eval/scenarios.json` against a throwaway database and writes `eval/report.json` and `eval/report.md`. The dashboard shows the latest report.
 
 | Group | Scenarios | What is checked |
 |---|---|---|
 | Session flow and branching | S01 to S08 | Full sessions across topics, durations, languages and answer patterns; the level after the quiz; gaps in the summary |
 | Safety routing | F01 to F13 | 10 medical questions in three languages routed to the right category, 3 teaching questions left alone |
-| Invalid AI output | A01 to A05 | Invented content, over-time plans, wrong modules and provider errors fall back to the rule-based plan; a valid model plan is accepted |
+| Invalid AI output | A01 to A09 | Invented content, over-time plans, wrong modules and provider errors fall back to the rule-based plan; a valid model plan is accepted. A06 to A09 send broken or unsafe output to the retrieval, tutor and summary agents and check that they fall back. |
 | Persistence and state | P01 to P04 | Restart, resume, out-of-order requests, unsafe start topics |
 
-It reports the four metrics from the proposal: test pass rate, medical questions routed to the correct safety category, AI lesson plans passing validation, and full sessions completed without manual fixes. The AI plan metric requires a configured live provider, so it shows "not measured" in mock mode. Run the evaluation again with OpenAI or Bedrock configured to measure it. The last recorded run (live OpenAI, 2026-11-15) passed all 30 scenarios, with 8/8 AI lesson plans passing validation, 10/10 medical questions routed correctly and 0 provider errors.
+It reports the four metrics from the proposal: test pass rate, medical questions routed to the correct safety category, AI lesson plans passing validation, and full sessions completed without manual fixes. The AI plan metric requires a configured live provider, so it shows "not measured" in mock mode. Run the evaluation again with OpenAI or Bedrock configured to measure it. **Repeated runs.** `python -m eval.run_eval --runs 5` writes each report and a `summary.json`/`summary.md` with means and ranges to `eval/runs/<UTC time>/`. To add a cost estimate, set `EVAL_PRICE_INPUT_PER_1M` and `EVAL_PRICE_OUTPUT_PER_1M`. In the last 5-run measurement (live `gpt-6-luna`, 2026-12-09, `eval/runs/20261209T165147Z/`):
+
+- All 34 scenarios passed in every run.
+- Safety routing was 100%, with 0% false positives.
+- 100% of AI plans were valid.
+- Provider errors averaged 10% (0 to 12.5%). These were network failures, and the rule-based fallback handled them.
+- Each run used about 61 model calls and about 48k tokens.
+
+The single run behind the current `eval/report.md` (2026-12-09) passed 34/34 with 0 provider errors.
+
+### Output quality (DeepEval, English)
+
+```bash
+cd backend
+python -m eval.quality.collect        # runs 8 English sessions + 4 quiz drafts through the live model
+python -m eval.quality.run_quality    # grades them with an LLM judge
+```
+
+`collect` writes the real model outputs to `eval/quality/outputs.jsonl`: plans, tutor tips, retrieval results, summaries and quiz questions. `run_quality` grades them with [DeepEval](https://github.com/confident-ai/deepeval), using a stronger OpenAI model as the judge (`--judge`, default `gpt-6.2-sol`). It writes `eval/quality/report.json` and `report.md`. Results from 2026-12-09:
+
+| Check | Passed |
+|---|---|
+| No medical advice (all outputs, binary) | 44/44 |
+| Plan fits topic, time and gaps | 8/8 |
+| Quiz answer key supported by passage | 12/12 |
+| Quiz faithful to its passage | 12/12 |
+| Summary faithful to its context | 8/8 |
+| Summary faithful to the session (G-Eval) | 6/8 |
+| Tutor tip addresses the gaps | 4/8 |
+| Retrieved lessons relevant to the question | 3/8 |
+
+The weakest areas are the tutor tips, which are often generic and don't name the household's gap, and retrieval precision, where the top results include loosely related lessons. The judge is itself a model, so treat these as indicators rather than proof. Only English is graded.
 
 ### Browser tests (Playwright)
 
@@ -608,7 +656,7 @@ python -m playwright install chromium
 pytest e2e -q
 ```
 
-18 tests drive the app in a phone-sized Chromium window, signing in through the real form: role redirects for signed-out users, ASHA and supervisor, logging a visit linked to a session, the quiz layout, a full session to the summary, a wrong answer lowering the level, the safety banner, the urgent helpline, resume after reload, the dashboard and closing a referral, the settings page, the app icons, language persistence across pages and reloads, text size, the learning library, and the home page sections. The tests create sessions in your local database. They skip themselves if the app is not running.
+19 tests drive the app in a phone-sized Chromium window, signing in through the real form: the session trace panel, saving the profile to the account, role redirects for signed-out users, ASHA and supervisor, logging a visit linked to a session, the quiz layout, a full session to the summary, a wrong answer lowering the level, the safety banner, the urgent helpline, resume after reload, the dashboard and closing a referral, the settings page, the app icons, language persistence across pages and reloads, text size, the learning library, and the home page sections. The tests create sessions in your local database. They skip themselves if the app is not running.
 
 ## Adding content
 
@@ -628,7 +676,7 @@ Only add public-awareness material (NCDC, NAP-AMR 2.0, WHO awareness messages, N
 
 ### Draft question bank
 
-`backend/content/question_candidates.json` holds 15 draft quiz questions in English and Kannada. Each one cites a passage that appears word for word in a bundled corpus source, with its URL, and records its origin: `copied`, `adapted` or `ai-drafted`. All 15 are `ai-drafted` and `reviewStatus: draft`, so the app ignores them. To promote one, a team member checks the answer key, explanation and passage, and a Kannada speaker checks the translation. Then fill in its `review` record, copy it into the `quiz` list in `modules.json` with a new id and `reviewStatus: approved`, and raise `contentVersion`. These questions cite public-awareness sources; do not describe them as government-approved. `tests/test_sources_and_candidates.py` checks the passages, the concept tags and the absence of doses.
+`backend/content/question_candidates.json` holds 15 quiz questions in English and Kannada. Each one cites a passage that appears word for word in a bundled corpus source, with its URL, and records its origin: `copied`, `adapted` or `ai-drafted`. All 15 were promoted to `modules.json` (q6 to q20) in December 2026 after an AI check. Their `review` records say that a human sign-off and a Kannada review are still needed. To promote a new candidate, a team member checks the answer key, explanation and passage, and a Kannada speaker checks the translation. Then fill in its `review` record, copy it into the `quiz` list in `modules.json` with a new id and `reviewStatus: approved`, and raise `contentVersion`. These questions cite public-awareness sources; do not describe them as government-approved. `tests/test_sources_and_candidates.py` checks the passages, the concept tags and the absence of doses.
 
 ### Glossary and transliteration
 

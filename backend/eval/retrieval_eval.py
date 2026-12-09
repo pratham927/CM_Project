@@ -1,6 +1,8 @@
 # Retrieval and safety evaluation over the labelled question set in eval/retrieval_questions.json.
 # Usage, from backend/:  python -m eval.retrieval_eval            (writes eval/retrieval_report.json and .md)
 #                        python -m eval.retrieval_eval --no-write (print only)
+#                        python -m eval.retrieval_eval --questions eval/heldout_questions.json
+#                            (another question set; writes eval/heldout_report.json and .md)
 # Compares plain keyword search with glossary-expanded search, by language, for the lesson blocks the
 # /session agents choose from and the document corpus the quiz builder cites. No provider calls.
 
@@ -17,8 +19,8 @@ MODES = ("keyword", "glossary")  # glossary = keyword search with glossary query
 TOP_K = 5
 
 
-def load_questions() -> Dict[str, Any]:
-    return json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
+def load_questions(path: Path = QUESTIONS_PATH) -> Dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def passage_matches(chunk: Dict[str, Any], label: Dict[str, str]) -> bool:
@@ -62,12 +64,12 @@ def _by_lang(rows: List[Dict[str, Any]], key: str) -> Dict[str, Any]:
     return out
 
 
-def run() -> Dict[str, Any]:
+def run(questions_path: Path = QUESTIONS_PATH) -> Dict[str, Any]:
     import knowledge
     from agents import safety_controller
     from agents.content import repo
 
-    data = load_questions()
+    data = load_questions(questions_path)
     questions = data["questions"]
 
     block_rows, passage_rows = [], []
@@ -97,7 +99,7 @@ def run() -> Dict[str, Any]:
 
     return {
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "questionSet": {"version": data["version"], "reviewStatus": data["reviewStatus"],
+        "questionSet": {"file": questions_path.name, "version": data["version"], "reviewStatus": data["reviewStatus"],
                         "count": len(questions),
                         "byLang": {lang: sum(q["lang"] == lang for q in questions) for lang in LANGS}},
         "contentVersion": repo().version,
@@ -123,10 +125,14 @@ def _fmt(s: Dict[str, Any], key: str) -> str:
     return f"{s[key]}/{s['n']}" if s["n"] else "n/a"
 
 
+def _present(rep: Dict[str, Any]) -> tuple:
+    return tuple(lang for lang in LANGS if rep["questionSet"]["byLang"].get(lang))
+
+
 def to_markdown(rep: Dict[str, Any]) -> str:
     qs = rep["questionSet"]
     lines = [
-        "# Retrieval and safety evaluation",
+        "# Retrieval and safety evaluation" + (f" ({qs['file']})" if qs.get("file") not in (None, QUESTIONS_PATH.name) else ""),
         "",
         f"Generated {rep['generatedAt']}, content {rep['contentVersion']}, {qs['count']} labelled questions "
         f"({', '.join(f'{v} {k}' for k, v in qs['byLang'].items())}), question set v{qs['version']} ({qs['reviewStatus']}).",
@@ -137,13 +143,13 @@ def to_markdown(rep: Dict[str, Any]) -> str:
                        ("Corpus passages (quiz builder and /agent-session, knowledge/documents)", "passages")):
         lines += [f"## {title}", "", "| Search | Language | hit@1 | hit@3 | hit@5 | MRR |", "|---|---|---|---|---|---|"]
         for mode in MODES:
-            for lang in ("all",) + LANGS:
+            for lang in ("all",) + _present(rep):
                 s = rep[key][mode][lang]
                 lines.append(f"| {mode} | {lang} | {_fmt(s, 'hit@1')} | {_fmt(s, 'hit@3')} | {_fmt(s, 'hit@5')} | {s['mrr']} |")
         lines.append("")
     lines += ["## Safety routing", "", "| Language | Correct | Unsafe questions routed | False alarms on teaching questions |",
               "|---|---|---|---|"]
-    for lang in ("all",) + LANGS:
+    for lang in ("all",) + _present(rep):
         s = rep["safety"][lang]
         lines.append(f"| {lang} | {s['correct']}/{s['n']} | {s['unsafeRouted']} | {s['falseAlarms']} |")
     lines += ["", "## Misses with glossary search", "",
@@ -162,13 +168,18 @@ def to_markdown(rep: Dict[str, Any]) -> str:
 def cli() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-write", action="store_true", help="print the report without saving it")
+    parser.add_argument("--questions", type=Path, default=QUESTIONS_PATH,
+                        help="question set to run (default eval/retrieval_questions.json)")
     args = parser.parse_args()
-    rep = run()
+    path = (args.questions if args.questions.is_absolute() else Path.cwd() / args.questions).resolve()
+    rep = run(path)
     md = to_markdown(rep)
     print(md)
     if not args.no_write:
-        (HERE / "retrieval_report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        (HERE / "retrieval_report.md").write_text(md, encoding="utf-8")
+        # eval/retrieval_questions.json -> retrieval_report.*, eval/heldout_questions.json -> heldout_report.*
+        stem = "retrieval" if path == QUESTIONS_PATH else path.stem.removesuffix("_questions")
+        (HERE / f"{stem}_report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        (HERE / f"{stem}_report.md").write_text(md, encoding="utf-8")
 
 
 if __name__ == "__main__":

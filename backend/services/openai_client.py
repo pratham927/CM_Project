@@ -41,6 +41,26 @@ def _client():
     )
 
 
+# running token totals for this process, read by the evaluation runner (eval/run_eval.py --runs)
+_USAGE: Dict[str, int] = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
+
+
+def _record_usage(response: Any) -> None:
+    usage = getattr(response, "usage", None)
+    get = (lambda k: usage.get(k)) if isinstance(usage, dict) else (lambda k: getattr(usage, k, None))
+    _USAGE["calls"] += 1
+    _USAGE["input_tokens"] += int(get("input_tokens") or 0) if usage is not None else 0
+    _USAGE["output_tokens"] += int(get("output_tokens") or 0) if usage is not None else 0
+
+
+def usage_totals(reset: bool = False) -> Dict[str, int]:
+    out = dict(_USAGE)
+    if reset:
+        for key in _USAGE:
+            _USAGE[key] = 0
+    return out
+
+
 def _safe_error(error: Exception) -> str:
     # SDK exception messages may contain request details. Return only the class
     # name, never raw provider text or request configuration.
@@ -85,6 +105,7 @@ async def converse(
             **{**_request_options(max_tokens), "model": model or config.OPENAI_MODEL},
             input=_input(prompt, system),
         )
+        _record_usage(response)
         if getattr(response, "status", None) == "incomplete":
             raise RuntimeError("incomplete response")
         text = getattr(response, "output_text", None)
@@ -120,6 +141,7 @@ async def generate_structured(
             input=_input(prompt, system),
             text_format=schema,
         )
+        _record_usage(response)
         if getattr(response, "status", None) == "incomplete":
             raise RuntimeError("incomplete response")
         for item in getattr(response, "output", []) or []:

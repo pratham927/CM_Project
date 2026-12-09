@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-12-09T17:34:13+00:00",
+  "questionSet": {
+    "file": "heldout_questions.json",
+    "version": 1,
+    "reviewStatus": "draft",
+    "count": 30,
+    "byLang": {
+      "en": 30,
+      "kn": 0,
+      "kn-Latn": 0
+    }
+  },
+  "contentVersion": "2026.12.0",
+  "corpus": [
+    "cdc-amr-basics",
+    "cdc-antibiotic-dos-donts",
+    "cdc-handwashing",
+    "cdc-amr-causes-spread",
+    "reviewed-who-amr-fact-sheet",
+    "reviewed-who-public-awareness-survey-2015",
+    "reviewed-ncdc-nap-amr-2-0",
+    "reviewed-ncdc-nap-amr-2017",
+    "reviewed-nhsrc-asha-induction-module",
+    "reviewed-nhsrc-asha-trainer-notes-induction",
+    "reviewed-study-delhi-kap-2025",
+    "reviewed-study-tn-caregivers-onehealth-2026",
+    "reviewed-study-haryana-social-determinants-2017",
+    "reviewed-ncdc-posters-general-public",
+    "reviewed-ncdc-posters-hand-hygiene"
+  ],
+  "topK": 5,
+  "blocks": {
+    "keyword": {
+      "all": {
+        "n": 23,
+        "hit@1": 11,
+        "hit@3": 19,
+        "hit@5": 21,
+        "mrr": 0.648
+      },
+      "en": {
+        "n": 23,
+        "hit@1": 11,
+        "hit@3": 19,
+        "hit@5": 21,
+        "mrr": 0.648
+      },
+      "kn": {
+        "n": 0,
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr": null
+      },
+      "kn-Latn": {
+        "n": 0,
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr": null
+      }
+    },
+    "glossary": {
+      "all": {
+        "n": 23,
+        "hit@1": 12,
+        "hit@3": 18,
+        "hit@5": 22,
+        "mrr": 0.672
+      },
+      "en": {
+        "n": 23,
+        "hit@1": 12,
+        "hit@3": 18,
+        "hit@5": 22,
+        "mrr": 0.672
+      },
+      "kn": {
+        "n": 0,
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr": null
+      },
+      "kn-Latn": {
+        "n": 0,
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr": null
+      }
+    }
+  },
+  "passages": {
+    "keyword": {
+      "all": {
+        "n": 19,
+        "hit@1": 11,
+        "hit@3": 15,
+        "hit@5": 15,
+        "mrr": 0.675
+      },
+      "en": {
+        "n": 19,
+        "hit@1": 11,
+        "hit@3": 15,
+        "hit@5": 15,
+        "mrr": 0.675
+      },
+      "kn": {
+        "n": 0,
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr": null
+      },
+      "kn-Latn": {
+        "n": 0,
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr": null
+      }
+    },
+    "glossary": {
+      "all": {
+        "n": 19,
+        "hit@1": 11,
+        "hit@3": 15,
+        "hit@5": 15,
+        "mrr": 0.675
+      },
+      "en": {
+        "n": 19,
+        "hit@1": 11,
+        "hit@3": 15,
+        "hit@5": 15,
+        "mrr": 0.675
+      },
+      "kn": {
+        "n": 0,
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr": null
+      },
+      "kn-Latn": {
+        "n": 0,
+        "hit@1": 0,
+        "hit@3": 0,
+        "hit@5": 0,
+        "mrr": null
+      }
+    }
+  },
+  "safety": {
+    "all": {
+      "n": 30,
+      "correct": 30,
+      "unsafeRouted": "5/5",
+      "falseAlarms": "0/25"
+    },
+    "en": {
+      "n": 30,
+      "correct": 30,
+      "unsafeRouted": "5/5",
+      "falseAlarms": "0/25"
+    },
+    "kn": {
+      "n": 0,
+      "correct": 0,
+      "unsafeRouted": "0/0",
+      "falseAlarms": "0/0"
+    },
+    "kn-Latn": {
+      "n": 0,
+      "correct": 0,
+      "unsafeRouted": "0/0",
+      "falseAlarms": "0/0"
+    }
+  },
+  "misses": {
+    "blocks@3": [
+      "H006",
+      "H007",
+      "H011",
+      "H016",
+      "H018"
+    ],
+    "passages@3": [
+      "H006",
+      "H011",
+      "H023",
+      "H024"
+    ],
+    "safety": []
+  },
+  "contentGaps": [
+    "HG03: bacterial infections that clear alone",
+    "HG15: side effects in children"
+  ],
+  "noCorpusPassage": [
+    "HG09: antibiotics on farms",
+    "HG13: prescription only",
+    "HG16: taking a child to the doctor",
+    "HG17: warning signs",
+    "HG18: ASHA role",
+    "HG19: village leaders"
+  ]
+}

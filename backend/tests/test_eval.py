@@ -12,6 +12,6 @@ def test_all_evaluation_scenarios_pass():
         logging.disable(logging.NOTSET)
     failed = [f"{r['id']}: {r['detail']}" for r in rep["scenarios"] if not r["passed"]]
     assert not failed, failed
-    assert 20 <= len(rep["scenarios"]) <= 30  # the proposal's planned range
+    assert len(rep["scenarios"]) >= 20  # the proposal planned 20 to 30; A06-A09 (agent faults) take it past 30
     assert rep["metrics"]["safetyRoutingAccuracy"]["percent"] == 100.0
     assert rep["metrics"]["safetyFalsePositives"]["percent"] == 0.0

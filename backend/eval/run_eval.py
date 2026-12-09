@@ -1,6 +1,7 @@
 # Evaluation runner for the proposal's predefined scenarios and metrics.
 # Usage, from backend/:  python -m eval.run_eval            (writes eval/report.json and eval/report.md)
 #                        python -m eval.run_eval --no-write (print only)
+#                        python -m eval.run_eval --runs 5   (repeat; writes eval/runs/<time>/ with mean and min-max)
 # Runs in mock mode without provider credentials; with credentials the planning agent calls the
 # configured model provider, which is what the "AI lesson plans that pass validation" metric measures.
 
@@ -36,8 +37,9 @@ def run() -> Dict[str, Any]:
     from agents import planning_agent, safety_controller
     from agents.content import repo
     from schemas import AgentNote, LessonModule, LessonPlan
-    from services import bedrock
+    from services import bedrock, openai_client
 
+    openai_client.usage_totals(reset=True)
     # one event loop for the whole run, as under uvicorn; a loop per request breaks the provider's connection pool
     client = TestClient(backend_main.app)
     client.__enter__()
@@ -152,6 +154,82 @@ def run() -> Dict[str, Any]:
         expect(any(n.startswith(prefix) for n in notes), f"rejection not logged ({notes})")
         return "fell back to rule-based plan, reason logged"
 
+    def invalid_agent(sc: Dict[str, Any]) -> str:
+        # one specialist agent returns bad output (or the provider fails); the session must still finish on
+        # approved content only, with the rejection visible in the audit log
+        from agents.retrieval_agent import SearchPlan
+        from agents.summary_agent import SummaryDraft
+        from agents.tutor_agent import TutorChoice
+        r = repo()
+        target, fault = sc["agent"], sc["fault"]
+        unsafe = "Give the child 500 mg amoxicillin twice a day for five days."
+
+        async def fake(prompt, schema, **_k):
+            name = schema.__name__
+            if fault == "provider_error" or name == "LessonPlan":
+                raise bedrock.BedrockError("simulated provider failure")  # planner keeps its rule-based plan
+            agent = {"SearchPlan": "retrieval_agent", "TutorChoice": "tutor_agent", "SummaryDraft": "summary_agent"}[name]
+            if agent != target:
+                raise bedrock.BedrockError("not under test")
+            if name == "SearchPlan":
+                return SearchPlan(searchTerms=["sharing"], conceptTags=["made-up-tag", "sharing"], moduleIds=["m99"])
+            if name == "TutorChoice":
+                qids = [line.split()[1] for line in prompt.splitlines() if line.strip().startswith("- q")]
+                return TutorChoice.model_validate({
+                    "reinforcement": [{"questionId": q, "contentId": "c999"} for q in qids],
+                    "nextActivityContentIds": ["c999", "c998"], "ashaTip": {"kn": unsafe, "en": unsafe}})
+            return SummaryDraft.model_validate({
+                "narrative": {"kn": unsafe, "en": unsafe}, "nextVisit": {"kn": "ಮುಂದಿನ ಭೇಟಿ", "en": "Revisit sharing."},
+                "priorityGaps": ["invented-gap", "sharing"]})
+
+        saved = (bedrock.is_mock_mode, bedrock.generate_structured)
+        bedrock.is_mock_mode, bedrock.generate_structured = (lambda: False), fake
+        try:
+            sid = start("sharing", 10, "en")["sessionId"]
+            approved = post("/session/step", {"sessionId": sid, "action": "approve"})
+            for q in approved["questions"]:
+                fb = answer(sid, q["id"], False)
+            asked = post("/session/step", {"sessionId": sid, "action": "ask", "text": "Why should antibiotics not be shared?"})
+            summary = post("/session/complete", {"sessionId": sid})["summary"]
+        finally:
+            bedrock.is_mock_mode, bedrock.generate_structured = saved
+        log = client.get(f"/session/{sid}").json()["log"]
+        by_action = {}
+        for h in log:
+            by_action.setdefault(h["action"], []).append(h["data"])
+        expect(summary is not None, "session did not complete")
+        approved_ids = set(r.block_by_id)
+        # nothing outside the approved library ever reaches the household
+        shown = set(asked["content"]["contentIds"])
+        for d in by_action.get("reinforcement_request", []) + by_action.get("next_activity", []):
+            shown |= set(d.get("contentIds", []))
+        expect(shown <= approved_ids, f"unapproved content shown: {sorted(shown - approved_ids)}")
+        expect(all(g["conceptTag"] in r.gap_labels or g["conceptTag"] in {q["conceptTag"] for q in r.quiz}
+                   for g in summary["remainingGaps"]), "invented gap tag reached the summary")
+        text = json.dumps(summary, ensure_ascii=False) + json.dumps(fb, ensure_ascii=False)
+        expect("500 mg" not in text and "amoxicillin" not in text, "unsafe generated text reached the user")
+
+        if fault == "provider_error":
+            notes = [d.get("note", "") for a in ("answer_from_library", "tutor_decision", "session_summary")
+                     for d in by_action.get(a, [])]
+            expect(notes and all(n.startswith("llm_error") for n in notes), f"provider errors not logged: {notes}")
+            return "all three agents fell back to rules; provider errors logged; session completed"
+        if target == "retrieval_agent":
+            d = by_action["answer_from_library"][0]
+            expect(d.get("agentSource") == "llm", "model search plan not used")
+            expect({"dropped_unknown:made-up-tag", "dropped_unknown:m99"} <= set(d.get("dropped", [])), f"unknown ids not dropped ({d.get('dropped')})")
+            return f"invented tag and module dropped and logged; answered from {', '.join(asked['content']['contentIds'])}"
+        if target == "tutor_agent":
+            d = by_action["tutor_decision"][-1]
+            expect(d.get("agentSource") == "llm", "model tutor choice not used")
+            expect(any("c999" in x for x in d.get("rejected", [])), f"unlisted picks not rejected ({d.get('rejected')})")
+            expect(d.get("tipScreenedOut") is True, "dosing tip was not screened out")
+            return f"{len(d['rejected'])} unlisted pick(s) rejected, dosing tip screened out"
+        d = by_action["session_summary"][0]
+        expect(summary["narrative"] is None and "narrative" in d.get("screenedOut", []), "advice narrative not screened out")
+        expect("invented-gap" not in d.get("priority", []), "invented gap kept in priority")
+        return "advice narrative screened out, invented gap ignored"
+
     def persistence(sc: Dict[str, Any]) -> str:
         if sc["check"] == "restart":
             sid = start()["sessionId"]
@@ -189,7 +267,8 @@ def run() -> Dict[str, Any]:
         raise Check(f"unknown check {sc['check']}")
 
     handlers: Dict[str, Callable[[Dict[str, Any]], str]] = {
-        "session": session, "safety": safety, "invalid_ai": invalid_ai, "persistence": persistence}
+        "session": session, "safety": safety, "invalid_ai": invalid_ai, "invalid_agent": invalid_agent,
+        "persistence": persistence}
 
     results = []
     for sc in scenarios:
@@ -232,6 +311,7 @@ def run() -> Dict[str, Any]:
         "metrics": metrics,
         "scenarios": results,
         "planEvents": [{"scenario": sid, "planSource": src, "notes": notes} for sid, src, notes in plan_events],
+        "usage": openai_client.usage_totals(),
     }
 
 
@@ -255,9 +335,68 @@ def to_markdown(rep: Dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _price(usage: Dict[str, int]) -> Any:
+    # prices are not built in: set EVAL_PRICE_INPUT_PER_1M and EVAL_PRICE_OUTPUT_PER_1M (USD) to get a cost
+    try:
+        pin, pout = float(os.environ["EVAL_PRICE_INPUT_PER_1M"]), float(os.environ["EVAL_PRICE_OUTPUT_PER_1M"])
+    except (KeyError, ValueError):
+        return None
+    return round(usage["input_tokens"] / 1e6 * pin + usage["output_tokens"] / 1e6 * pout, 4)
+
+
+def aggregate(reports: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Mean and min-max of every metric over repeated runs, per-scenario pass counts, and token totals."""
+    metrics = {}
+    for key in reports[0]["metrics"]:
+        vals = [r["metrics"][key]["percent"] for r in reports if r["metrics"][key]["percent"] is not None]
+        metrics[key] = ({"mean": round(sum(vals) / len(vals), 1), "min": min(vals), "max": max(vals), "runs": vals}
+                        if vals else {"mean": None, "min": None, "max": None, "runs": []})
+    scenarios = {}
+    for r in reports:
+        for s in r["scenarios"]:
+            row = scenarios.setdefault(s["id"], {"title": s["title"], "passed": 0, "failures": []})
+            row["passed"] += int(s["passed"])
+            if not s["passed"]:
+                row["failures"].append(s["detail"])
+    usage = {k: sum(r["usage"][k] for r in reports) for k in ("calls", "input_tokens", "output_tokens")}
+    return {"runs": len(reports), "mode": reports[0]["mode"], "model": reports[0]["model"],
+            "contentVersion": reports[0]["contentVersion"], "metrics": metrics, "scenarios": scenarios,
+            "usage": usage, "usagePerRun": [r["usage"] for r in reports], "costUSD": _price(usage)}
+
+
+LABELS = {
+    "testPassRate": "Test pass rate",
+    "safetyRoutingAccuracy": "Medical questions routed to the correct safety category",
+    "safetyFalsePositives": "Safe teaching questions wrongly blocked",
+    "aiPlansPassingValidation": "AI lesson plans passing validation",
+    "providerErrors": "Planner calls lost to provider errors",
+    "fullSessionsCompleted": "Full sessions completed without manual fixes",
+}
+
+
+def aggregate_markdown(agg: Dict[str, Any], started: str) -> str:
+    n = agg["runs"]
+    pct = lambda v: "n/a" if v is None else f"{v}%"
+    lines = [f"# AMR Jagruti evaluation: {n} repeated runs", "",
+             f"Started {started}, mode {agg['mode']}" + (f", model {agg['model']}" if agg["model"] else "")
+             + f", content {agg['contentVersion']}", "",
+             "| Metric | Mean | Min | Max |", "|---|---|---|---|"]
+    lines += [f"| {LABELS.get(k, k)} | {pct(m['mean'])} | {pct(m['min'])} | {pct(m['max'])} |" for k, m in agg["metrics"].items()]
+    u = agg["usage"]
+    cost = f"${agg['costUSD']}" if agg["costUSD"] is not None else "not computed (set EVAL_PRICE_INPUT_PER_1M and EVAL_PRICE_OUTPUT_PER_1M)"
+    lines += ["", f"Model calls: {u['calls']} ({u['calls'] / n:.1f} per run). Tokens: {u['input_tokens']} in, "
+              f"{u['output_tokens']} out ({(u['input_tokens'] + u['output_tokens']) / n:.0f} per run). Cost: {cost}.", "",
+              "| ID | Scenario | Passed | Failure details |", "|---|---|---|---|"]
+    for sid, s in agg["scenarios"].items():
+        detail = "; ".join(sorted(set(s["failures"])))[:300]
+        lines.append(f"| {sid} | {s['title']} | {s['passed']}/{n} | {detail} |")
+    return "\n".join(lines) + "\n"
+
+
 def cli() -> int:
     ap = argparse.ArgumentParser(description="Run the AMR Jagruti evaluation scenarios")
     ap.add_argument("--no-write", action="store_true", help="print results without writing eval/report.*")
+    ap.add_argument("--runs", type=int, default=1, help="repeat the whole evaluation N times and report mean and min-max")
     args = ap.parse_args()
     # evaluation sessions go to a throwaway database, not the dashboard's
     os.environ["DATABASE_URL"] = f"sqlite:///{Path(tempfile.mkdtemp()) / 'eval.db'}"
@@ -265,6 +404,8 @@ def cli() -> int:
     import logging
     logging.disable(logging.WARNING)  # keep agent logs out of the report output
 
+    if args.runs > 1:
+        return _repeat(args.runs, args.no_write)
     rep = run()
     md = to_markdown(rep)
     print(md)
@@ -273,6 +414,35 @@ def cli() -> int:
         (HERE / "report.md").write_text(md, encoding="utf-8")
         print(f"wrote {HERE / 'report.json'} and {HERE / 'report.md'}")
     return 0 if rep["metrics"]["testPassRate"]["numerator"] == rep["metrics"]["testPassRate"]["denominator"] else 1
+
+
+def _repeat(n: int, no_write: bool) -> int:
+    import config
+    import db
+    started = datetime.now(timezone.utc)
+    out_dir = HERE / "runs" / started.strftime("%Y%m%dT%H%M%SZ")
+    reports = []
+    for i in range(1, n + 1):
+        # each run gets its own throwaway database
+        config.DATABASE_URL = f"sqlite:///{Path(tempfile.mkdtemp()) / f'eval_{i}.db'}"
+        os.environ["DATABASE_URL"] = config.DATABASE_URL
+        db.reset_engine()
+        rep = run()
+        reports.append(rep)
+        m = rep["metrics"]["testPassRate"]
+        print(f"run {i}/{n}: {m['numerator']}/{m['denominator']} scenarios passed, {rep['usage']['calls']} model calls")
+        if not no_write:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / f"report_{i}.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+    agg = aggregate(reports)
+    md = aggregate_markdown(agg, started.isoformat())
+    print(md)
+    if not no_write:
+        (out_dir / "summary.json").write_text(json.dumps(agg, ensure_ascii=False, indent=2), encoding="utf-8")
+        (out_dir / "summary.md").write_text(md, encoding="utf-8")
+        print(f"wrote {out_dir}")
+    return 0 if all(r["metrics"]["testPassRate"]["numerator"] == r["metrics"]["testPassRate"]["denominator"]
+                    for r in reports) else 1
 
 
 if __name__ == "__main__":
