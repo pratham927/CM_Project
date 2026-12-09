@@ -20,16 +20,23 @@ The reviewed summaries are versioned in Git and registered in `sources.seed.json
 | study-tn-caregivers-onehealth-2026 | Publisher abstract only; full-text review was unavailable. Restricted to study design and reported themes, with explicit limits. | [Publisher abstract: Design, Setting, Participants, Results and Conclusions (2026)](https://bmjopen.bmj.com/content/16/5/e112630) |
 | study-haryana-social-determinants-2017 | Abstract-level findings and access barriers only; retained sample-size and generalisability limits. | [Abstract: Methods, Results and Conclusions](https://link.springer.com/article/10.1186/s12889-017-4261-4) |
 
+## Added on 9 December 2026 (item 3.5)
+
+The two NCDC poster sets were listed as scanned PDFs, but both have a readable text layer. Their text was read from the publisher PDFs and summarised in the same way as the summaries above: original English paraphrases, hash-bound in `sources.seed.json`, with no images or logos. NCDC's copyright policy allows reproduction with due and prominent acknowledgement of the source, and each summary names NCDC and the Ministry. The review was AI-assisted; a team member should read both summaries against the PDFs.
+
+| Catalogue source | Accepted scope | Evidence inspected |
+|---|---|---|
+| ncdc-posters-general-public | Public awareness messages only: when antibiotics do and do not help, prescription-only use, no sharing or substitution, how resistance develops, prevention habits. No medicine names, doses or images. | [All 13 posters, Posters-General-Public-Eng.pdf](https://ncdc.mohfw.gov.in/uploads/AMR/Posters-General-Public-Eng.pdf) |
+| ncdc-posters-hand-hygiene | Hand hygiene messages and key handwashing times only. | [All 8 posters, Posters-Hand-Hygiene-Eng.pdf](https://ncdc.mohfw.gov.in/uploads/AMR/Posters-Hand-Hygiene-Eng.pdf) |
+
 ## Not activated
 
 | Catalogue source | Decision and remaining work |
 |---|---|
 | study-mysuru-asha-gamified-amr-2025 | Reference only. The publisher explicitly prohibits sharing adaptations under CC BY-NC-ND 4.0. Do not use it to generate adapted questions without resolving reuse permission. [Publisher article](https://link.springer.com/article/10.1186/s12909-025-08092-9). |
-| nhsrc-asha-module-6 | Deferred. The existing catalogue reports an image-only PDF. No readable text was reviewed in this change; OCR and a passage-level review are still needed. |
-| nhsrc-asha-module-7 | Deferred. The catalogue flags likely treatment content. No whole-document approval or unreviewed passages were added. |
-| ncdc-posters-general-public | Deferred. The catalogue reports a large scanned PDF; readable text and passage review are still needed. |
-| ncdc-posters-hand-hygiene | Deferred. The catalogue reports a scanned PDF; readable text and passage review are still needed. |
-| who-waaw18-poster-misuse-asia | Deferred. Poster text and reuse terms were not reviewed in this change. |
+| nhsrc-asha-module-6 | Not admitted (decided 2026-12-09). The PDF is scanned images; OCR gave poor-quality text. The module covers clinical maternal and newborn care, including applying antibiotic ointment, which is outside this app's scope. Its handwashing content is already covered by the induction-module summary. |
+| nhsrc-asha-module-7 | Not admitted (decided 2026-12-09). Its text names cotrimoxazole, amoxicillin and paracetamol with mg doses for child illnesses, which the app must not teach. |
+| who-waaw18-poster-misuse-asia | Not admitted (decided 2026-12-09). Three lines of text that repeat messages already covered (do not share antibiotics). WHO licenses its publications under CC BY-NC-SA 3.0 IGO, but its copyright page does not confirm that posters are included, so reuse would need checking first. |
 
 These deferrals reflect the available evidence, not a new claim that the PDFs were re-downloaded or OCR-checked here. The original download URLs remain in the catalogue; the review links record the publisher locations that were actually readable. Full downloaded documents continue to enter `sources.json` as `approved: false`.
 
@@ -39,7 +46,7 @@ These deferrals reflect the available evidence, not a new claim that the PDFs we
 - Survey misconceptions are explicitly labelled as misconceptions. Old policy and survey dates stay visible.
 - The Tamil Nadu summary is based only on the publisher's accessible abstract; the full paper is not approved.
 - No medicines, amounts, treatment schedules, copied questionnaires or new Kannada translations are admitted by this change.
-- The 15 existing draft question candidates remain drafts. Source admission does not publish them or approve their translations.
+- Source admission does not publish question candidates or approve their translations. (On 9 December 2026 the 15 candidates were promoted to `modules.json` in a separate step, after an AI check of each answer key. Their `review` records say that human sign-off and Kannada review are still pending.)
 - The legacy prewritten content library remains a separate workflow.
 
 ## Local overrides

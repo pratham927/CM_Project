@@ -58,6 +58,11 @@ def plan_tags(plan: Optional[LessonPlan]) -> List[str]:
     return tags
 
 
+def question_budget(duration_minutes: int) -> int:
+    # total quiz questions in one household session: 3 at the checkpoint plus follow-ups
+    return 4 if duration_minutes <= 5 else 6 if duration_minutes <= 10 else 8
+
+
 def public_question(q: Dict) -> QuizItem:
     return QuizItem(id=q["id"], conceptTag=q["conceptTag"], question=q["question"], options=q["options"])
 
@@ -66,8 +71,10 @@ def pick_questions(plan: Optional[LessonPlan], exclude_ids: Sequence[str], gaps:
     # order: open gaps first, then concepts of the approved plan, then the rest of the bank
     r = repo()
     tags = plan_tags(plan)
+    # ties keep bank order (q2 before q10), not string order of the ids
+    order = {q["id"]: i for i, q in enumerate(r.quiz)}
     pool = [q for q in r.quiz if q["id"] not in set(exclude_ids)]
-    rank = lambda q: (0 if q["conceptTag"] in gaps else 1 if q["conceptTag"] in tags else 2, q["id"])
+    rank = lambda q: (0 if q["conceptTag"] in gaps else 1 if q["conceptTag"] in tags else 2, order[q["id"]])
     return sorted(pool, key=rank)[:n]
 
 
@@ -125,7 +132,11 @@ def run(session: SessionRecord, new_answers: List[AnswerIn]) -> tuple:
     gaps = gaps_from(all_answers)
     lvl = level_for(pct)
 
-    next_qs = pick_questions(session.approvedPlan, list(asked | answered | {x.questionId for x in records}), gaps, n=2)
+    # each answer may queue up to two more questions, but never past the session's question budget, so a
+    # bigger bank does not make a 10-minute visit run on (open gaps are still asked first)
+    seen = asked | answered | {x.questionId for x in records}
+    room = max(0, question_budget(session.durationMinutes) - len(seen))
+    next_qs = pick_questions(session.approvedPlan, list(seen), gaps, n=min(2, room)) if room else []
     activity = _next_activity(lvl, gaps, plan_tags(session.approvedPlan), session.lang,
                               session.deliveredContentIds, [q["id"] for q in next_qs])
 

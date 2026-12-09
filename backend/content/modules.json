@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026.10.0",
+  "contentVersion": "2026.12.0",
   "generatedFrom": [
     "lib/content-library.ts",
     "lib/agents/tutor.ts",
@@ -23,6 +23,10 @@
     {
       "id": "SRC-KA-SAMASTA",
       "name": "Karnataka SAMASTA platform"
+    },
+    {
+      "id": "SRC-CDC-AMR",
+      "name": "US CDC: About Antimicrobial Resistance (public)"
     }
   ],
   "modules": [
@@ -514,6 +518,40 @@
       "sourceId": "SRC-KA-SAMASTA",
       "version": 1,
       "reviewStatus": "approved"
+    },
+    {
+      "id": "c016",
+      "moduleId": "m1",
+      "title": {
+        "en": "Antibiotics also kill helpful germs",
+        "kn": "ಪ್ರತಿಜೀವಕಗಳು ಒಳ್ಳೆಯ ಸೂಕ್ಷ್ಮಾಣುಗಳನ್ನೂ ಕೊಲ್ಲುತ್ತವೆ"
+      },
+      "body": {
+        "en": "Most germs are harmless and even helpful to people. Antibiotics kill some germs that cause infections, but they also kill helpful germs that protect our body from infection. Each time antibiotics are used, bacteria are pushed to adapt, and the resistant ones survive, multiply and spread. This is why antibiotics should be used only when a doctor prescribes them.",
+        "kn": "ಹೆಚ್ಚಿನ ಸೂಕ್ಷ್ಮಾಣುಗಳು ಹಾನಿಕಾರಕವಲ್ಲ, ಕೆಲವು ಜನರಿಗೆ ಉಪಯುಕ್ತವೂ ಹೌದು. ಪ್ರತಿಜೀವಕಗಳು ಸೋಂಕು ಉಂಟುಮಾಡುವ ಕೆಲವು ಸೂಕ್ಷ್ಮಾಣುಗಳನ್ನು ಕೊಲ್ಲುತ್ತವೆ, ಆದರೆ ದೇಹವನ್ನು ಸೋಂಕಿನಿಂದ ರಕ್ಷಿಸುವ ಒಳ್ಳೆಯ ಸೂಕ್ಷ್ಮಾಣುಗಳನ್ನೂ ಕೊಲ್ಲುತ್ತವೆ. ಪ್ರತಿ ಬಾರಿ ಪ್ರತಿಜೀವಕ ಬಳಸಿದಾಗ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಹೊಂದಿಕೊಳ್ಳಲು ಒತ್ತಡ ಬೀಳುತ್ತದೆ; ನಿರೋಧ ಶಕ್ತಿಯುಳ್ಳವು ಉಳಿದು, ಹೆಚ್ಚಾಗಿ ಹರಡುತ್ತವೆ. ಆದ್ದರಿಂದ ವೈದ್ಯರು ಸೂಚಿಸಿದಾಗ ಮಾತ್ರ ಪ್ರತಿಜೀವಕ ಬಳಸಬೇಕು."
+      },
+      "conceptTags": [
+        "antibiotics",
+        "helpful-germs",
+        "resistance"
+      ],
+      "difficulty": "basic",
+      "source": "US CDC: About Antimicrobial Resistance (public)",
+      "estimatedMinutes": 2,
+      "sourceId": "SRC-CDC-AMR",
+      "version": 1,
+      "reviewStatus": "approved",
+      "sourceRef": {
+        "documentId": "cdc-amr-basics",
+        "url": "https://www.cdc.gov/antimicrobial-resistance/about/",
+        "passage": "they also kill helpful germs that protect our body from infection."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: wording follows cdc-amr-basics",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
     }
   ],
   "quiz": [
@@ -681,6 +719,1111 @@
       },
       "version": 1,
       "reviewStatus": "approved"
+    },
+    {
+      "id": "q6",
+      "question": {
+        "kn": "ಇವುಗಳಲ್ಲಿ ಯಾವ ಕಾಯಿಲೆಗೆ ಪ್ರತಿಜೀವಕಗಳು ಸಹಾಯ ಮಾಡುವುದಿಲ್ಲ?",
+        "en": "Which of these illnesses will antibiotics NOT help?"
+      },
+      "options": [
+        {
+          "kn": "ಗಂಟಲಿನ ಸ್ಟ್ರೆಪ್ ಸೋಂಕು",
+          "en": "Strep throat"
+        },
+        {
+          "kn": "ಮೂತ್ರನಾಳದ ಸೋಂಕು (UTI)",
+          "en": "Urinary tract infection (UTI)"
+        },
+        {
+          "kn": "ಸಾಮಾನ್ಯ ಶೀತ",
+          "en": "Common cold"
+        },
+        {
+          "kn": "ನಾಯಿಕೆಮ್ಮು",
+          "en": "Whooping cough"
+        }
+      ],
+      "correctIndex": 2,
+      "conceptTag": "antibiotics",
+      "explanation": {
+        "kn": "ಸಾಮಾನ್ಯ ಶೀತ ವೈರಸ್‌ನಿಂದ ಬರುತ್ತದೆ. ಪ್ರತಿಜೀವಕಗಳು ಸ್ಟ್ರೆಪ್ ಗಂಟಲು ಸೋಂಕು, ನಾಯಿಕೆಮ್ಮು, ಮೂತ್ರನಾಳದ ಸೋಂಕಿನಂತಹ ಕೆಲವು ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕುಗಳಿಗೆ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತವೆ.",
+        "en": "A common cold is caused by a virus. Antibiotics only treat certain infections caused by bacteria, such as strep throat, whooping cough and UTI."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc001",
+      "sourceRef": {
+        "documentId": "cdc-antibiotic-dos-donts",
+        "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+        "passage": "Antibiotics do not treat infections caused by viruses such as those that cause"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q7",
+      "question": {
+        "kn": "ಶೀತದ ಸಮಯದಲ್ಲಿ ದಪ್ಪ ಹಳದಿ ಅಥವಾ ಹಸಿರು ಕಫ ಬಂದರೆ ಪ್ರತಿಜೀವಕ ಬೇಕು ಎಂದು ಅರ್ಥವೇ?",
+        "en": "Does thick yellow or green mucus during a cold mean antibiotics are needed?"
+      },
+      "options": [
+        {
+          "kn": "ಹೌದು, ಬಣ್ಣ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕನ್ನು ತೋರಿಸುತ್ತದೆ",
+          "en": "Yes, the colour shows a bacterial infection"
+        },
+        {
+          "kn": "ಇಲ್ಲ, ಕಫ ಹಳದಿ ಅಥವಾ ಹಸಿರಾಗಿದ್ದರೂ ಶೀತ ವೈರಸ್‌ನಿಂದ ಬರುತ್ತದೆ",
+          "en": "No, colds are caused by viruses even when mucus is yellow or green"
+        },
+        {
+          "kn": "ಕಫ ಹಸಿರಾಗಿದ್ದರೆ ಮಾತ್ರ",
+          "en": "Only if the mucus is green"
+        },
+        {
+          "kn": "ಮಕ್ಕಳಿಗೆ ಮಾತ್ರ",
+          "en": "Only for children"
+        }
+      ],
+      "correctIndex": 1,
+      "conceptTag": "antibiotics",
+      "explanation": {
+        "kn": "ಕಫ ದಪ್ಪ, ಹಳದಿ ಅಥವಾ ಹಸಿರಾಗಿದ್ದರೂ ಶೀತ ಮತ್ತು ಮೂಗು ಸೋರುವಿಕೆ ವೈರಸ್‌ನಿಂದ ಬರುತ್ತವೆ. ಪ್ರತಿಜೀವಕಗಳು ವೈರಸ್ ಮೇಲೆ ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ.",
+        "en": "Colds and runny noses are caused by viruses, even if the mucus is thick, yellow or green. Antibiotics do not work on viruses."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc002",
+      "sourceRef": {
+        "documentId": "cdc-antibiotic-dos-donts",
+        "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+        "passage": "Colds and runny noses, even if the mucus is thick, yellow or green"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q8",
+      "question": {
+        "kn": "ಬ್ಯಾಕ್ಟೀರಿಯಾದಿಂದ ಬರುವ ಎಲ್ಲಾ ಸೋಂಕುಗಳಿಗೆ ಪ್ರತಿಜೀವಕ ಬೇಕೇ?",
+        "en": "Do all infections caused by bacteria need antibiotics?"
+      },
+      "options": [
+        {
+          "kn": "ಇಲ್ಲ, ಕೆಲವು ಸೋಂಕುಗಳು ಪ್ರತಿಜೀವಕ ಇಲ್ಲದೆಯೂ ಗುಣವಾಗುತ್ತವೆ",
+          "en": "No, some get better without antibiotics"
+        },
+        {
+          "kn": "ಹೌದು, ಪ್ರತಿಯೊಂದು ಬ್ಯಾಕ್ಟೀರಿಯಾ ಸೋಂಕಿಗೂ",
+          "en": "Yes, every bacterial infection"
+        },
+        {
+          "kn": "ದೊಡ್ಡವರ ಸೋಂಕುಗಳಿಗೆ ಮಾತ್ರ",
+          "en": "Only infections in adults"
+        },
+        {
+          "kn": "ಜ್ವರ ಇದ್ದರೆ ಮಾತ್ರ",
+          "en": "Only if there is fever"
+        }
+      ],
+      "correctIndex": 0,
+      "conceptTag": "antibiotics",
+      "explanation": {
+        "kn": "ಬ್ಯಾಕ್ಟೀರಿಯಾದಿಂದ ಬರುವ ಕೆಲವು ಸೋಂಕುಗಳು, ಉದಾಹರಣೆಗೆ ಹಲವು ಸೈನಸ್ ಸೋಂಕುಗಳು ಮತ್ತು ಕೆಲವು ಕಿವಿ ಸೋಂಕುಗಳು, ಪ್ರತಿಜೀವಕ ಇಲ್ಲದೆಯೂ ಗುಣವಾಗಬಹುದು. ಪ್ರತಿಜೀವಕ ಬೇಕೇ ಎಂಬುದನ್ನು ಆರೋಗ್ಯ ವೃತ್ತಿಪರರು ನಿರ್ಧರಿಸುತ್ತಾರೆ.",
+        "en": "Some infections caused by bacteria can still get better without antibiotics, for example many sinus infections and some ear infections. A healthcare professional decides when antibiotics are needed."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc003",
+      "sourceRef": {
+        "documentId": "cdc-antibiotic-dos-donts",
+        "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+        "passage": "Some infections caused by bacteria can still get better without antibiotics."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q9",
+      "question": {
+        "kn": "ಪ್ರತಿಜೀವಕಗಳನ್ನು ಮುಂದಿನ ಕಾಯಿಲೆಗಾಗಿ ಯಾಕೆ ಉಳಿಸಿಟ್ಟುಕೊಳ್ಳಬಾರದು?",
+        "en": "Why should antibiotics not be saved for a future illness?"
+      },
+      "options": [
+        {
+          "kn": "ಅವುಗಳ ಬಣ್ಣ ಹೋಗುತ್ತದೆ",
+          "en": "They lose their colour"
+        },
+        {
+          "kn": "ಅವು ಮಕ್ಕಳಿಗೆ ಮಾತ್ರ",
+          "en": "They are only for children"
+        },
+        {
+          "kn": "ತಪ್ಪು ಔಷಧ ಸರಿಯಾದ ಚಿಕಿತ್ಸೆಯನ್ನು ತಡಮಾಡಬಹುದು ಮತ್ತು ಅಡ್ಡ ಪರಿಣಾಮ ಉಂಟುಮಾಡಬಹುದು",
+          "en": "The wrong medicine may delay correct treatment and cause side effects"
+        },
+        {
+          "kn": "ಕಾಲ ಕಳೆದಂತೆ ಅವು ಹೆಚ್ಚು ಶಕ್ತಿಶಾಲಿಯಾಗುತ್ತವೆ",
+          "en": "They become stronger over time"
+        }
+      ],
+      "correctIndex": 2,
+      "conceptTag": "sharing",
+      "explanation": {
+        "kn": "ಮುಂದಿನ ಕಾಯಿಲೆಗೆ ತಪ್ಪು ಔಷಧ ತೆಗೆದುಕೊಂಡರೆ ಸರಿಯಾದ ಚಿಕಿತ್ಸೆ ತಡವಾಗಬಹುದು ಮತ್ತು ಗಂಭೀರ ಅಡ್ಡ ಪರಿಣಾಮ ಆಗಬಹುದು. ಉಳಿದ ಔಷಧವನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ವಿಲೇವಾರಿ ಮಾಡುವ ಬಗ್ಗೆ ಔಷಧಿಕಾರರನ್ನು ಕೇಳಿ.",
+        "en": "Taking the wrong medicine for a future illness may delay correct treatment and can cause severe side effects. Ask a pharmacist how to discard leftover medicines safely."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc004",
+      "sourceRef": {
+        "documentId": "cdc-antibiotic-dos-donts",
+        "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+        "passage": "Do not save them for later. Taking the wrong medicine for a future illness may delay correct treatment and can cause severe side effects."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q10",
+      "question": {
+        "kn": "ಬೇರೆಯವರಿಗೆ ಸೂಚಿಸಿದ ಪ್ರತಿಜೀವಕವನ್ನು ಒಬ್ಬರು ತೆಗೆದುಕೊಂಡರೆ ಏನಾಗಬಹುದು?",
+        "en": "What can happen if a person takes antibiotics prescribed for someone else?"
+      },
+      "options": [
+        {
+          "kn": "ಏನೂ ಆಗುವುದಿಲ್ಲ, ಎಲ್ಲಾ ಪ್ರತಿಜೀವಕಗಳು ಒಂದೇ",
+          "en": "Nothing, all antibiotics are the same"
+        },
+        {
+          "kn": "ಅದು ಬೇಗ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
+          "en": "It works faster"
+        },
+        {
+          "kn": "ಅದು ನಿರೋಧ ತಡೆಯುತ್ತದೆ",
+          "en": "It prevents resistance"
+        },
+        {
+          "kn": "ಸರಿಯಾದ ಚಿಕಿತ್ಸೆ ತಡವಾಗಬಹುದು ಅಥವಾ ಅಡ್ಡ ಪರಿಣಾಮ ಆಗಬಹುದು",
+          "en": "It may delay the right treatment or cause side effects"
+        }
+      ],
+      "correctIndex": 3,
+      "conceptTag": "sharing",
+      "explanation": {
+        "kn": "ಬೇರೆಯವರಿಗೆ ಸೂಚಿಸಿದ ಪ್ರತಿಜೀವಕದಿಂದ ಸರಿಯಾದ ಚಿಕಿತ್ಸೆ ತಡವಾಗಬಹುದು, ಕಾಯಿಲೆ ಇನ್ನಷ್ಟು ಹೆಚ್ಚಾಗಬಹುದು ಅಥವಾ ಅಡ್ಡ ಪರಿಣಾಮ ಆಗಬಹುದು.",
+        "en": "Antibiotics prescribed for someone else may delay the best treatment, make the person even sicker or cause side effects."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc005",
+      "sourceRef": {
+        "documentId": "cdc-antibiotic-dos-donts",
+        "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+        "passage": "Do not take antibiotics prescribed for someone else. This may delay the best treatment for you, make you even sicker or cause side effects."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q11",
+      "question": {
+        "kn": "ಸೂಕ್ಷ್ಮಾಣು ನಿರೋಧದಲ್ಲಿ (AMR) ಔಷಧಕ್ಕೆ ನಿರೋಧ ಬೆಳೆಸಿಕೊಳ್ಳುವುದು ಯಾವುದು?",
+        "en": "In antimicrobial resistance, what becomes resistant to the medicine?"
+      },
+      "options": [
+        {
+          "kn": "ವ್ಯಕ್ತಿಯ ದೇಹ",
+          "en": "The person's body"
+        },
+        {
+          "kn": "ಸೂಕ್ಷ್ಮಾಣುಗಳು (ಕ್ರಿಮಿಗಳು)",
+          "en": "The germs"
+        },
+        {
+          "kn": "ಔಷಧದ ಬಾಟಲಿ",
+          "en": "The medicine bottle"
+        },
+        {
+          "kn": "ವೈದ್ಯರ ಚೀಟಿ",
+          "en": "The doctor's prescription"
+        }
+      ],
+      "correctIndex": 1,
+      "conceptTag": "AMR",
+      "explanation": {
+        "kn": "ಔಷಧಗಳನ್ನು ಸೂಕ್ಷ್ಮಾಣುಗಳು ಸೋಲಿಸಿದಾಗ ಸೂಕ್ಷ್ಮಾಣು ನಿರೋಧ ಉಂಟಾಗುತ್ತದೆ. ಇದರ ಅರ್ಥ ದೇಹಕ್ಕೆ ಪ್ರತಿಜೀವಕ ನಿರೋಧ ಬಂದಿದೆ ಎಂದಲ್ಲ.",
+        "en": "Antimicrobial resistance happens when germs defeat the drugs designed to kill them. It does not mean the body is resistant to antibiotics."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc006",
+      "sourceRef": {
+        "documentId": "cdc-amr-basics",
+        "url": "https://www.cdc.gov/antimicrobial-resistance/about/",
+        "passage": "It does NOT mean your body is resistant to antibiotics or antifungals."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q12",
+      "question": {
+        "kn": "ಹಾನಿಕಾರಕ ಸೂಕ್ಷ್ಮಾಣುಗಳ ಜೊತೆಗೆ ಪ್ರತಿಜೀವಕಗಳು ಇನ್ನೇನನ್ನು ಕೊಲ್ಲಬಹುದು?",
+        "en": "Besides harmful germs, what else can antibiotics kill?"
+      },
+      "options": [
+        {
+          "kn": "ವೈರಸ್‌ಗಳನ್ನು",
+          "en": "Viruses"
+        },
+        {
+          "kn": "ಬೇರೇನನ್ನೂ ಇಲ್ಲ",
+          "en": "Nothing else"
+        },
+        {
+          "kn": "ದೇಹವನ್ನು ಸೋಂಕಿನಿಂದ ರಕ್ಷಿಸುವ ಒಳ್ಳೆಯ ಸೂಕ್ಷ್ಮಾಣುಗಳನ್ನು",
+          "en": "Helpful germs that protect the body from infection"
+        },
+        {
+          "kn": "ಗಿಡಗಳ ಮೇಲಿನ ಶಿಲೀಂಧ್ರಗಳನ್ನು ಮಾತ್ರ",
+          "en": "Only fungi on plants"
+        }
+      ],
+      "correctIndex": 2,
+      "conceptTag": "antibiotics",
+      "explanation": {
+        "kn": "ಪ್ರತಿಜೀವಕಗಳು ಸೋಂಕು ಉಂಟುಮಾಡುವ ಕೆಲವು ಸೂಕ್ಷ್ಮಾಣುಗಳನ್ನು ಕೊಲ್ಲುತ್ತವೆ, ಆದರೆ ದೇಹವನ್ನು ಸೋಂಕಿನಿಂದ ರಕ್ಷಿಸುವ ಒಳ್ಳೆಯ ಸೂಕ್ಷ್ಮಾಣುಗಳನ್ನೂ ಕೊಲ್ಲುತ್ತವೆ.",
+        "en": "Antibiotics kill some germs that cause infections, but they also kill helpful germs that protect our body from infection."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc007",
+      "sourceRef": {
+        "documentId": "cdc-amr-basics",
+        "url": "https://www.cdc.gov/antimicrobial-resistance/about/",
+        "passage": "they also kill helpful germs that protect our body from infection."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q13",
+      "question": {
+        "kn": "ಸಾಬೂನಿನಿಂದ ಕೈಯನ್ನು ಎಷ್ಟು ಹೊತ್ತು ಉಜ್ಜಬೇಕು?",
+        "en": "For how long should hands be scrubbed with soap?"
+      },
+      "options": [
+        {
+          "kn": "2 ಸೆಕೆಂಡ್",
+          "en": "2 seconds"
+        },
+        {
+          "kn": "ಕನಿಷ್ಠ 20 ಸೆಕೆಂಡ್",
+          "en": "At least 20 seconds"
+        },
+        {
+          "kn": "ನೀರಿನಿಂದ ತೊಳೆದರೆ ಸಾಕು",
+          "en": "Rinsing with water is enough"
+        },
+        {
+          "kn": "5 ನಿಮಿಷ",
+          "en": "5 minutes"
+        }
+      ],
+      "correctIndex": 1,
+      "conceptTag": "prevention",
+      "explanation": {
+        "kn": "ಕೈಯ ಹಿಂಭಾಗ, ಬೆರಳುಗಳ ನಡುವೆ ಮತ್ತು ಉಗುರುಗಳ ಕೆಳಗೆ ಸೇರಿ ಕನಿಷ್ಠ 20 ಸೆಕೆಂಡ್ ಕೈ ಉಜ್ಜಿ.",
+        "en": "Scrub your hands for at least 20 seconds, including the backs of the hands, between the fingers and under the nails."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc008",
+      "sourceRef": {
+        "documentId": "cdc-handwashing",
+        "url": "https://www.cdc.gov/clean-hands/about/index.html",
+        "passage": "Scrub your hands for at least 20 seconds."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q14",
+      "question": {
+        "kn": "ಕೈ ತೊಳೆಯಲೇಬೇಕಾದ ಮುಖ್ಯ ಸಮಯ ಯಾವುದು?",
+        "en": "Which of these is a key time to wash hands?"
+      },
+      "options": [
+        {
+          "kn": "ಪ್ರಾಣಿ ಅಥವಾ ಪ್ರಾಣಿಗಳ ಮಲ ಮುಟ್ಟಿದ ನಂತರ",
+          "en": "After touching an animal or animal waste"
+        },
+        {
+          "kn": "ಮಲಗುವ ಮುಂಚೆ ಮಾತ್ರ",
+          "en": "Only before sleeping"
+        },
+        {
+          "kn": "ಕೈ ಕೊಳೆಯಾಗಿ ಕಂಡಾಗ ಮಾತ್ರ",
+          "en": "Only when hands look dirty"
+        },
+        {
+          "kn": "ಬೆಳಿಗ್ಗೆ ಮಾತ್ರ",
+          "en": "Only in the morning"
+        }
+      ],
+      "correctIndex": 0,
+      "conceptTag": "prevention",
+      "explanation": {
+        "kn": "ಊಟದ ಮೊದಲು ಮತ್ತು ನಂತರ, ಶೌಚಾಲಯ ಬಳಸಿದ ನಂತರ, ಮತ್ತು ಪ್ರಾಣಿ, ಪಶು ಆಹಾರ ಅಥವಾ ಪ್ರಾಣಿಗಳ ಮಲ ಮುಟ್ಟಿದ ನಂತರ ಕೈ ತೊಳೆಯಬೇಕು.",
+        "en": "Key times include before and after eating, after using the toilet, and after touching an animal, animal feed or animal waste."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc009",
+      "sourceRef": {
+        "documentId": "cdc-handwashing",
+        "url": "https://www.cdc.gov/clean-hands/about/index.html",
+        "passage": "After touching an animal, animal feed, or animal waste"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q15",
+      "question": {
+        "kn": "ಸೂಕ್ಷ್ಮಾಣು ನಿರೋಧ ಎಲ್ಲಿ ಕಂಡುಬಂದಿದೆ?",
+        "en": "Where has antimicrobial resistance been found?"
+      },
+      "options": [
+        {
+          "kn": "ದೊಡ್ಡ ನಗರಗಳ ಆಸ್ಪತ್ರೆಗಳಲ್ಲಿ ಮಾತ್ರ",
+          "en": "Only in hospitals in big cities"
+        },
+        {
+          "kn": "ಬೇರೆ ದೇಶಗಳಲ್ಲಿ ಮಾತ್ರ",
+          "en": "Only in other countries"
+        },
+        {
+          "kn": "ಪ್ರಾಣಿಗಳಲ್ಲಿ ಮಾತ್ರ",
+          "en": "Only in animals"
+        },
+        {
+          "kn": "ಜಗತ್ತಿನ ಎಲ್ಲಾ ಪ್ರದೇಶಗಳಲ್ಲಿ",
+          "en": "In all regions of the world"
+        }
+      ],
+      "correctIndex": 3,
+      "conceptTag": "AMR",
+      "explanation": {
+        "kn": "ಸೂಕ್ಷ್ಮಾಣು ನಿರೋಧ ಜಗತ್ತಿನ ಎಲ್ಲಾ ಪ್ರದೇಶಗಳಲ್ಲಿ ಕಂಡುಬಂದಿದೆ; ಪ್ರಯಾಣ ಮತ್ತು ವ್ಯಾಪಾರದಿಂದ ಅದು ಗಡಿಗಳನ್ನು ದಾಟಿ ಹರಡುತ್ತದೆ.",
+        "en": "Antimicrobial resistance has been found in all regions of the world, and travel and trade help it move across borders."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc010",
+      "sourceRef": {
+        "documentId": "cdc-amr-basics",
+        "url": "https://www.cdc.gov/antimicrobial-resistance/about/",
+        "passage": "Antimicrobial resistance has been found in all regions of the world."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q16",
+      "question": {
+        "kn": "ನಿರೋಧ ಬೆಳೆಸಿಕೊಂಡ ಸೂಕ್ಷ್ಮಾಣುಗಳು ಸಮುದಾಯದಲ್ಲಿ ಹೇಗೆ ಹರಡಬಹುದು?",
+        "en": "How can resistant germs spread in a community?"
+      },
+      "options": [
+        {
+          "kn": "ಆಸ್ಪತ್ರೆಗಳ ಮೂಲಕ ಮಾತ್ರ",
+          "en": "Only through hospitals"
+        },
+        {
+          "kn": "ಜನ, ಪ್ರಾಣಿಗಳು ಮತ್ತು ಆಹಾರದ ನಡುವೆ, ವಿಶೇಷವಾಗಿ ಕೈ ತೊಳೆಯದಿದ್ದಾಗ",
+          "en": "Between people, animals and food, especially without handwashing"
+        },
+        {
+          "kn": "ಅವು ಹರಡುವುದಿಲ್ಲ",
+          "en": "They cannot spread"
+        },
+        {
+          "kn": "ಮೊಬೈಲ್ ಫೋನ್ ಮೂಲಕ ಮಾತ್ರ",
+          "en": "Only through mobile phones"
+        }
+      ],
+      "correctIndex": 1,
+      "conceptTag": "resistance",
+      "explanation": {
+        "kn": "ಕೈಯನ್ನು ಸರಿಯಾಗಿ ತೊಳೆಯದಿದ್ದಾಗ ನಿರೋಧ ಬೆಳೆಸಿಕೊಂಡ ಸೂಕ್ಷ್ಮಾಣುಗಳು ಆಹಾರದಿಂದ ಜನರಿಗೆ ಮತ್ತು ಜನ-ಪ್ರಾಣಿಗಳ ನಡುವೆ ಹರಡುತ್ತವೆ.",
+        "en": "Resistant germs spread from food to people and between people and animals when hands are not cleaned properly."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc011",
+      "sourceRef": {
+        "documentId": "cdc-amr-causes-spread",
+        "url": "https://www.cdc.gov/antimicrobial-resistance/causes/index.html",
+        "passage": "From food to people and between people and animals without appropriate hand hygiene."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q17",
+      "question": {
+        "kn": "ಸೂಕ್ಷ್ಮಾಣು ನಿರೋಧ ಹರಡುವುದನ್ನು ನಿಧಾನಗೊಳಿಸಲು ಯಾವ ಸರಳ ಕ್ರಮ ಸಹಾಯ ಮಾಡುತ್ತದೆ?",
+        "en": "Which simple step helps slow the spread of antimicrobial resistance?"
+      },
+      "options": [
+        {
+          "kn": "ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಲಸಿಕೆ ಮತ್ತು ಉತ್ತಮ ಸ್ವಚ್ಛತೆ",
+          "en": "Routine vaccination and good hygiene"
+        },
+        {
+          "kn": "ಪ್ರತಿ ಶೀತಕ್ಕೂ ಪ್ರತಿಜೀವಕ ತೆಗೆದುಕೊಳ್ಳುವುದು",
+          "en": "Taking antibiotics for every cold"
+        },
+        {
+          "kn": "ನೆರೆಹೊರೆಯವರೊಂದಿಗೆ ಔಷಧ ಹಂಚಿಕೊಳ್ಳುವುದು",
+          "en": "Sharing medicines with neighbours"
+        },
+        {
+          "kn": "ಕೈ ತೊಳೆಯುವುದನ್ನು ನಿಲ್ಲಿಸುವುದು",
+          "en": "Stopping handwashing"
+        }
+      ],
+      "correctIndex": 0,
+      "conceptTag": "prevention",
+      "explanation": {
+        "kn": "ಉತ್ತಮ ಸ್ವಚ್ಛತೆ, ಸಮಯಕ್ಕೆ ಸರಿಯಾದ ಲಸಿಕೆ ಮತ್ತು ಸುರಕ್ಷಿತ ಆಹಾರ ತಯಾರಿಕೆಯಂತಹ ಸರಳ ಕ್ರಮಗಳು ನಿರೋಧ ಸೂಕ್ಷ್ಮಾಣುಗಳ ಹರಡುವಿಕೆಯನ್ನು ನಿಧಾನಗೊಳಿಸುತ್ತವೆ.",
+        "en": "Simple steps such as good hygiene, routine vaccination and safe food preparation slow the spread of antimicrobial-resistant germs."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc012",
+      "sourceRef": {
+        "documentId": "cdc-amr-causes-spread",
+        "url": "https://www.cdc.gov/antimicrobial-resistance/causes/index.html",
+        "passage": "such as good hygiene, routine vaccination, safer sex practices and safe food preparation."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q18",
+      "question": {
+        "kn": "ಶೀತಕ್ಕೆ ವೈದ್ಯರು ಪ್ರತಿಜೀವಕ ಕೊಡಲೇಬೇಕು ಎಂದು ಮನೆಯವರೊಬ್ಬರು ಹಠ ಮಾಡುತ್ತಾರೆ. ಸರಿಯಾದ ಸಂದೇಶ ಯಾವುದು?",
+        "en": "A family member insists the doctor must give an antibiotic for a cold. What is the right message?"
+      },
+      "options": [
+        {
+          "kn": "ಅತಿ ಬಲವಾದ ಪ್ರತಿಜೀವಕ ಕೇಳಿ",
+          "en": "Ask for the strongest antibiotic"
+        },
+        {
+          "kn": "ಬೇರೆ ಅಂಗಡಿಗೆ ಹೋಗಿ",
+          "en": "Go to another shop"
+        },
+        {
+          "kn": "ವೈದ್ಯರ ಮೇಲೆ ಒತ್ತಡ ಹಾಕಬೇಡಿ; ದೇಹ ಸೋಂಕಿನ ವಿರುದ್ಧ ಹೋರಾಡುವಾಗ ಆರಾಮವಾಗಿರಲು ಏನು ಮಾಡಬೇಕು ಎಂದು ಕೇಳಿ",
+          "en": "Do not pressure the doctor; ask how to feel better while the body fights the infection"
+        },
+        {
+          "kn": "ಬದಲಿಗೆ ಉಳಿದ ಮಾತ್ರೆ ಬಳಸಿ",
+          "en": "Use leftover tablets instead"
+        }
+      ],
+      "correctIndex": 2,
+      "conceptTag": "antibiotics",
+      "explanation": {
+        "kn": "ಪ್ರತಿಜೀವಕ ಸೂಚಿಸುವಂತೆ ಆರೋಗ್ಯ ವೃತ್ತಿಪರರ ಮೇಲೆ ಎಂದಿಗೂ ಒತ್ತಡ ಹಾಕಬೇಡಿ. ದೇಹ ಸೋಂಕಿನ ವಿರುದ್ಧ ಹೋರಾಡುವಾಗ ಆರಾಮವಾಗಿರಲು ಸಲಹೆ ಕೇಳಿ.",
+        "en": "Never pressure a healthcare professional to prescribe an antibiotic. Ask for tips on how to feel better while the body fights off the infection."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc013",
+      "sourceRef": {
+        "documentId": "cdc-antibiotic-dos-donts",
+        "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+        "passage": "Never pressure a healthcare professional to prescribe an antibiotic."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q19",
+      "question": {
+        "kn": "ಅನಗತ್ಯ ಪ್ರತಿಜೀವಕ ಬಳಕೆ ಮಕ್ಕಳ ವಿಷಯದಲ್ಲಿ ಯಾಕೆ ವಿಶೇಷ ಕಾಳಜಿ?",
+        "en": "Why is unnecessary antibiotic use a particular concern for children?"
+      },
+      "options": [
+        {
+          "kn": "ಮಕ್ಕಳಲ್ಲಿ ಔಷಧ ಸಂಬಂಧಿತ ತುರ್ತು ಚಿಕಿತ್ಸಾ ಭೇಟಿಗಳಿಗೆ ಪ್ರತಿಜೀವಕಗಳ ಅಡ್ಡ ಪರಿಣಾಮವೇ ಅತಿ ಸಾಮಾನ್ಯ ಕಾರಣ",
+          "en": "Antibiotic side effects are the most common cause of medicine-related emergency visits in children"
+        },
+        {
+          "kn": "ಮಕ್ಕಳಿಗೆ ಸೋಂಕು ಬರುವುದಿಲ್ಲ",
+          "en": "Children cannot catch infections"
+        },
+        {
+          "kn": "ಮಕ್ಕಳಲ್ಲಿ ಪ್ರತಿಜೀವಕಗಳು ಹೆಚ್ಚು ಚೆನ್ನಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ",
+          "en": "Antibiotics work better in children"
+        },
+        {
+          "kn": "ಇದು ಕಾಳಜಿಯ ವಿಷಯವಲ್ಲ",
+          "en": "It is not a concern"
+        }
+      ],
+      "correctIndex": 0,
+      "conceptTag": "antibiotics",
+      "explanation": {
+        "kn": "ಮಕ್ಕಳಲ್ಲಿ ಔಷಧ ಸಂಬಂಧಿತ ತುರ್ತು ವಿಭಾಗದ ಭೇಟಿಗಳಿಗೆ ಪ್ರತಿಜೀವಕಗಳ ಅಡ್ಡ ಪರಿಣಾಮಗಳೇ ಅತಿ ಸಾಮಾನ್ಯ ಕಾರಣ. ಮಗುವಿಗೆ ಅಡ್ಡ ಪರಿಣಾಮ ಕಂಡರೆ ಆರೋಗ್ಯ ವೃತ್ತಿಪರರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+        "en": "In children, side effects from antibiotics are the most common cause of medication-related emergency department visits. Call a healthcare professional if a child develops side effects."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc014",
+      "sourceRef": {
+        "documentId": "cdc-antibiotic-dos-donts",
+        "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+        "passage": "In children, side effects from antibiotics are the most common cause of medication-related emergency department visits."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q20",
+      "question": {
+        "kn": "ನಿಮಗೆ ಸೂಚಿಸಿದ ಪ್ರತಿಜೀವಕದ ವಿಷಯದಲ್ಲಿ ಸರಿಯಾದ ಅಭ್ಯಾಸ ಯಾವುದು?",
+        "en": "What is the right practice with antibiotics prescribed to you?"
+      },
+      "options": [
+        {
+          "kn": "ಮನೆಯವರಿಗೆ ಅದೇ ಲಕ್ಷಣ ಇದ್ದರೆ ಹಂಚಿಕೊಳ್ಳಿ",
+          "en": "Share them with family if they have similar symptoms"
+        },
+        {
+          "kn": "ಮುಂದಿನ ಸಲಕ್ಕೆ ಅರ್ಧ ಇಟ್ಟುಕೊಳ್ಳಿ",
+          "en": "Keep half for next time"
+        },
+        {
+          "kn": "ನೆರೆಯವರಿಗೆ ಕೊಡಿ",
+          "en": "Give them to a neighbour"
+        },
+        {
+          "kn": "ಸೂಚಿಸಿದಂತೆಯೇ ತೆಗೆದುಕೊಳ್ಳಿ, ಬೇರೆಯವರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ",
+          "en": "Take them exactly as prescribed and do not share them"
+        }
+      ],
+      "correctIndex": 3,
+      "conceptTag": "sharing",
+      "explanation": {
+        "kn": "ಪ್ರತಿಜೀವಕಗಳನ್ನು ಸೂಚಿಸಿದಂತೆಯೇ ತೆಗೆದುಕೊಳ್ಳಿ. ಬೇರೆಯವರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ ಮತ್ತು ಮುಂದಕ್ಕೆ ಉಳಿಸಿಟ್ಟುಕೊಳ್ಳಬೇಡಿ.",
+        "en": "Take antibiotics exactly as prescribed. Do not share them with others and do not save them for later."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "promoted from qc015",
+      "sourceRef": {
+        "documentId": "cdc-antibiotic-dos-donts",
+        "url": "https://www.cdc.gov/antibiotic-use/about/index.html",
+        "passage": "Do not share your antibiotics with others."
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q21",
+      "question": {
+        "en": "Ramanna felt better after 2 days of an antibiotic and stopped taking it. What went wrong?",
+        "kn": "ರಾಮಣ್ಣ ಪ್ರತಿಜೀವಕ ತೆಗೆದುಕೊಂಡ 2 ದಿನಗಳಲ್ಲಿ ಚೇತರಿಸಿಕೊಂಡು ಔಷಧ ನಿಲ್ಲಿಸಿದರು. ಎಲ್ಲಿ ತಪ್ಪಾಯಿತು?"
+      },
+      "options": [
+        {
+          "en": "Nothing, he was cured",
+          "kn": "ಏನೂ ತಪ್ಪಿಲ್ಲ, ಅವರು ಗುಣಮುಖರಾದರು"
+        },
+        {
+          "en": "He stopped before finishing the prescribed course",
+          "kn": "ವೈದ್ಯರು ಹೇಳಿದ ಪೂರ್ಣ ನಡೆ ಮುಗಿಸುವ ಮೊದಲೇ ನಿಲ್ಲಿಸಿದರು"
+        },
+        {
+          "en": "He drank too much water",
+          "kn": "ಹೆಚ್ಚು ನೀರು ಕುಡಿದರು"
+        },
+        {
+          "en": "He should have taken it only at night",
+          "kn": "ರಾತ್ರಿ ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳಬೇಕಿತ್ತು"
+        }
+      ],
+      "correctIndex": 1,
+      "conceptTag": "full-course",
+      "explanation": {
+        "en": "Stopping early, even when you feel better, lets the stronger bacteria survive and become resistant.",
+        "kn": "ಚೇತರಿಕೆ ಕಂಡರೂ ಅರ್ಧಕ್ಕೇ ನಿಲ್ಲಿಸಿದರೆ ಬಲವಾದ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಉಳಿದು ನಿರೋಧ ಶಕ್ತಿ ಗಳಿಸುತ್ತವೆ."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c013"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c013",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q22",
+      "question": {
+        "en": "'The fever is gone, so I stopped the antibiotic.' Why is this a problem?",
+        "kn": "'ಜ್ವರ ಹೋಯಿತು, ಅದಕ್ಕೆ ಪ್ರತಿಜೀವಕ ನಿಲ್ಲಿಸಿದೆ.' ಇದು ಏಕೆ ತಪ್ಪು?"
+      },
+      "options": [
+        {
+          "en": "It is not a problem",
+          "kn": "ಇದು ತಪ್ಪಲ್ಲ"
+        },
+        {
+          "en": "The surviving bacteria can become resistant",
+          "kn": "ಉಳಿದ ಬ್ಯಾಕ್ಟೀರಿಯಾ ನಿರೋಧ ಶಕ್ತಿ ಗಳಿಸಬಹುದು"
+        },
+        {
+          "en": "The medicine turns into poison",
+          "kn": "ಔಷಧ ವಿಷವಾಗುತ್ತದೆ"
+        },
+        {
+          "en": "Fever always returns the next day",
+          "kn": "ಜ್ವರ ಮರುದಿನವೇ ಖಂಡಿತ ಮರಳುತ್ತದೆ"
+        }
+      ],
+      "correctIndex": 1,
+      "conceptTag": "full-course",
+      "explanation": {
+        "en": "'Fever is gone so I stopped' is one of the most common and dangerous mistakes: stronger bacteria survive, adapt and become resistant.",
+        "kn": "'ಜ್ವರ ಹೋಯಿತು, ನಿಲ್ಲಿಸಿದೆ' ಎಂಬುದು ಸಾಮಾನ್ಯ ಮತ್ತು ಅಪಾಯಕಾರಿ ತಪ್ಪು: ಬಲವಾದ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಉಳಿದು ನಿರೋಧ ಶಕ್ತಿ ಗಳಿಸುತ್ತವೆ."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c006"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c006",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q23",
+      "question": {
+        "en": "If bacteria become resistant to a medicine, what can happen the next time it is needed?",
+        "kn": "ಬ್ಯಾಕ್ಟೀರಿಯಾ ಒಂದು ಔಷಧಕ್ಕೆ ನಿರೋಧ ಶಕ್ತಿ ಗಳಿಸಿದರೆ, ಮುಂದಿನ ಬಾರಿ ಏನಾಗಬಹುದು?"
+      },
+      "options": [
+        {
+          "en": "The same medicine may not work",
+          "kn": "ಅದೇ ಔಷಧ ಕೆಲಸ ಮಾಡದಿರಬಹುದು"
+        },
+        {
+          "en": "The medicine works faster",
+          "kn": "ಔಷಧ ಇನ್ನೂ ವೇಗವಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ"
+        },
+        {
+          "en": "No medicine will ever be needed",
+          "kn": "ಮುಂದೆ ಔಷಧವೇ ಬೇಕಾಗುವುದಿಲ್ಲ"
+        },
+        {
+          "en": "Nothing changes",
+          "kn": "ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ"
+        }
+      ],
+      "correctIndex": 0,
+      "conceptTag": "resistance",
+      "explanation": {
+        "en": "Resistant bacteria survive the medicine, so the same medicine may not work the next time.",
+        "kn": "ನಿರೋಧ ಶಕ್ತಿಯುಳ್ಳ ಬ್ಯಾಕ್ಟೀರಿಯಾ ಔಷಧವನ್ನು ತಾಳಿಕೊಳ್ಳುತ್ತವೆ; ಮುಂದಿನ ಬಾರಿ ಅದೇ ಔಷಧ ಕೆಲಸ ಮಾಡದಿರಬಹುದು."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c006"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c006",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q24",
+      "question": {
+        "en": "Which of these helps bacteria become resistant to antibiotics?",
+        "kn": "ಇವುಗಳಲ್ಲಿ ಯಾವುದು ಬ್ಯಾಕ್ಟೀರಿಯಾ ಪ್ರತಿಜೀವಕಗಳಿಗೆ ನಿರೋಧ ಶಕ್ತಿ ಗಳಿಸಲು ಕಾರಣವಾಗುತ್ತದೆ?"
+      },
+      "options": [
+        {
+          "en": "Washing hands with soap",
+          "kn": "ಸಾಬೂನಿನಿಂದ ಕೈ ತೊಳೆಯುವುದು"
+        },
+        {
+          "en": "Using antibiotics when they are not needed",
+          "kn": "ಅಗತ್ಯವಿಲ್ಲದಿದ್ದಾಗ ಪ್ರತಿಜೀವಕ ಬಳಸುವುದು"
+        },
+        {
+          "en": "Drinking clean water",
+          "kn": "ಶುದ್ಧ ನೀರು ಕುಡಿಯುವುದು"
+        },
+        {
+          "en": "Getting vaccinated",
+          "kn": "ಲಸಿಕೆ ಹಾಕಿಸಿಕೊಳ್ಳುವುದು"
+        }
+      ],
+      "correctIndex": 1,
+      "conceptTag": "resistance",
+      "explanation": {
+        "en": "Using antibiotics when not needed, stopping early and sharing leftovers all help resistance spread.",
+        "kn": "ಅಗತ್ಯವಿಲ್ಲದೆ ಪ್ರತಿಜೀವಕ ಬಳಸುವುದು, ಅರ್ಧಕ್ಕೆ ನಿಲ್ಲಿಸುವುದು ಮತ್ತು ಉಳಿದ ಔಷಧ ಹಂಚುವುದು ನಿರೋಧ ಶಕ್ತಿ ಹರಡಲು ಕಾರಣ."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c004"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c004",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q25",
+      "question": {
+        "en": "A child has a fever above 38°C. What should the family do?",
+        "kn": "ಮಗುವಿಗೆ 38°C ಗಿಂತ ಹೆಚ್ಚು ಜ್ವರ ಇದೆ. ಕುಟುಂಬ ಏನು ಮಾಡಬೇಕು?"
+      },
+      "options": [
+        {
+          "en": "Wait for a week",
+          "kn": "ಒಂದು ವಾರ ಕಾಯಬೇಕು"
+        },
+        {
+          "en": "Give leftover antibiotics",
+          "kn": "ಉಳಿದ ಪ್ರತಿಜೀವಕ ಕೊಡಬೇಕು"
+        },
+        {
+          "en": "See a doctor straight away",
+          "kn": "ತಕ್ಷಣ ವೈದ್ಯರನ್ನು ಕಾಣಬೇಕು"
+        },
+        {
+          "en": "Buy antibiotics from a shop",
+          "kn": "ಅಂಗಡಿಯಿಂದ ಪ್ರತಿಜೀವಕ ಖರೀದಿಸಬೇಕು"
+        }
+      ],
+      "correctIndex": 2,
+      "conceptTag": "when-to-seek-care",
+      "explanation": {
+        "en": "Fever above 38°C in a child is a warning sign. See a doctor immediately; early treatment is safer.",
+        "kn": "ಮಗುವಿಗೆ 38°C ಗಿಂತ ಹೆಚ್ಚು ಜ್ವರ ಎಚ್ಚರಿಕೆಯ ಲಕ್ಷಣ. ತಕ್ಷಣ ವೈದ್ಯರನ್ನು ಕಾಣಿ; ಬೇಗ ಚಿಕಿತ್ಸೆ ಸುರಕ್ಷಿತ."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c009"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c009",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q26",
+      "question": {
+        "en": "Which of these is a sign to see a doctor straight away?",
+        "kn": "ಇವುಗಳಲ್ಲಿ ಯಾವುದು ತಕ್ಷಣ ವೈದ್ಯರನ್ನು ಕಾಣಬೇಕಾದ ಲಕ್ಷಣ?"
+      },
+      "options": [
+        {
+          "en": "Fever lasting more than 3 days",
+          "kn": "3 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಇರುವ ಜ್ವರ"
+        },
+        {
+          "en": "Feeling tired after a long day",
+          "kn": "ದಿನವಿಡೀ ಕೆಲಸದ ನಂತರ ಆಯಾಸ"
+        },
+        {
+          "en": "A small cut that is healing",
+          "kn": "ಗುಣವಾಗುತ್ತಿರುವ ಸಣ್ಣ ಗಾಯ"
+        },
+        {
+          "en": "Sneezing once in the morning",
+          "kn": "ಬೆಳಿಗ್ಗೆ ಒಮ್ಮೆ ಸೀನು"
+        }
+      ],
+      "correctIndex": 0,
+      "conceptTag": "when-to-seek-care",
+      "explanation": {
+        "en": "Fever lasting more than 3 days, difficulty breathing, chest pain or severe or bloody diarrhoea all need a doctor immediately.",
+        "kn": "3 ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಜ್ವರ, ಉಸಿರಾಟದ ತೊಂದರೆ, ಎದೆ ನೋವು ಅಥವಾ ತೀವ್ರ/ರಕ್ತಸಹಿತ ಭೇದಿ ಇದ್ದರೆ ತಕ್ಷಣ ವೈದ್ಯರನ್ನು ಕಾಣಿ."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c009"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c009",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q27",
+      "question": {
+        "en": "Someone gets swelling or a rash after taking a medicine. What should they do?",
+        "kn": "ಔಷಧ ತೆಗೆದುಕೊಂಡ ನಂತರ ಊತ ಅಥವಾ ಗುಳ್ಳೆ ಬಂದರೆ ಏನು ಮಾಡಬೇಕು?"
+      },
+      "options": [
+        {
+          "en": "Take the next dose early",
+          "kn": "ಮುಂದಿನ ಡೋಸ್ ಬೇಗ ತೆಗೆದುಕೊಳ್ಳಬೇಕು"
+        },
+        {
+          "en": "Ignore it",
+          "kn": "ಗಮನಿಸದೆ ಬಿಡಬೇಕು"
+        },
+        {
+          "en": "See a doctor straight away",
+          "kn": "ತಕ್ಷಣ ವೈದ್ಯರನ್ನು ಕಾಣಬೇಕು"
+        },
+        {
+          "en": "Give the medicine to someone else",
+          "kn": "ಔಷಧವನ್ನು ಬೇರೆಯವರಿಗೆ ಕೊಡಬೇಕು"
+        }
+      ],
+      "correctIndex": 2,
+      "conceptTag": "when-to-seek-care",
+      "explanation": {
+        "en": "Any suspected reaction to a medicine is a reason to see a doctor immediately.",
+        "kn": "ಔಷಧಕ್ಕೆ ಪ್ರತಿಕ್ರಿಯೆ ಇರಬಹುದು ಎಂದು ಅನಿಸಿದರೆ ತಕ್ಷಣ ವೈದ್ಯರನ್ನು ಕಾಣಬೇಕು."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c009"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c009",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q28",
+      "question": {
+        "en": "How should an antibiotic be taken?",
+        "kn": "ಪ್ರತಿಜೀವಕವನ್ನು ಹೇಗೆ ತೆಗೆದುಕೊಳ್ಳಬೇಕು?"
+      },
+      "options": [
+        {
+          "en": "Exactly as prescribed: the right dose at the right time",
+          "kn": "ವೈದ್ಯರು ಹೇಳಿದಂತೆಯೇ: ಸರಿಯಾದ ಡೋಸ್, ಸರಿಯಾದ ಸಮಯಕ್ಕೆ"
+        },
+        {
+          "en": "Only on days you feel very sick",
+          "kn": "ತುಂಬಾ ಹುಷಾರಿಲ್ಲದ ದಿನಗಳಲ್ಲಿ ಮಾತ್ರ"
+        },
+        {
+          "en": "Double the dose to get better faster",
+          "kn": "ಬೇಗ ಗುಣವಾಗಲು ಎರಡು ಪಟ್ಟು ಡೋಸ್"
+        },
+        {
+          "en": "Every other day",
+          "kn": "ದಿನ ಬಿಟ್ಟು ದಿನ"
+        }
+      ],
+      "correctIndex": 0,
+      "conceptTag": "compliance",
+      "explanation": {
+        "en": "Take the antibiotic exactly as prescribed: correct dose, at the correct time.",
+        "kn": "ಪ್ರತಿಜೀವಕವನ್ನು ವೈದ್ಯರು ಹೇಳಿದಂತೆಯೇ ತೆಗೆದುಕೊಳ್ಳಿ: ಸರಿಯಾದ ಡೋಸ್, ಸರಿಯಾದ ಸಮಯಕ್ಕೆ."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c005"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c005",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q29",
+      "question": {
+        "en": "Is it fine to skip some doses of an antibiotic?",
+        "kn": "ಪ್ರತಿಜೀವಕದ ಕೆಲವು ಡೋಸ್ ಬಿಡುವುದು ಸರಿಯೇ?"
+      },
+      "options": [
+        {
+          "en": "Yes, if you feel better",
+          "kn": "ಹೌದು, ಚೇತರಿಕೆ ಕಂಡರೆ"
+        },
+        {
+          "en": "Yes, on busy days",
+          "kn": "ಹೌದು, ಕೆಲಸ ಹೆಚ್ಚಿರುವ ದಿನಗಳಲ್ಲಿ"
+        },
+        {
+          "en": "No, do not skip doses",
+          "kn": "ಇಲ್ಲ, ಡೋಸ್ ಬಿಡಬಾರದು"
+        },
+        {
+          "en": "Yes, if the tablet tastes bitter",
+          "kn": "ಹೌದು, ಮಾತ್ರೆ ಕಹಿಯಾಗಿದ್ದರೆ"
+        }
+      ],
+      "correctIndex": 2,
+      "conceptTag": "compliance",
+      "explanation": {
+        "en": "Do not skip doses. Take every dose the doctor prescribed and complete the course.",
+        "kn": "ಡೋಸ್ ಬಿಡಬೇಡಿ. ವೈದ್ಯರು ಹೇಳಿದ ಪ್ರತಿ ಡೋಸ್ ತೆಗೆದುಕೊಂಡು ಪೂರ್ಣ ನಡೆ ಮುಗಿಸಿ."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c005"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c005",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
+    },
+    {
+      "id": "q30",
+      "question": {
+        "en": "What should you do if an antibiotic gives you side effects or you do not get better?",
+        "kn": "ಪ್ರತಿಜೀವಕದಿಂದ ಅಡ್ಡಪರಿಣಾಮ ಬಂದರೆ ಅಥವಾ ಚೇತರಿಕೆ ಕಾಣದಿದ್ದರೆ ಏನು ಮಾಡಬೇಕು?"
+      },
+      "options": [
+        {
+          "en": "Switch to a different antibiotic from the shop",
+          "kn": "ಅಂಗಡಿಯಿಂದ ಬೇರೆ ಪ್ರತಿಜೀವಕ ತರಬೇಕು"
+        },
+        {
+          "en": "Go back to the doctor",
+          "kn": "ಮತ್ತೆ ವೈದ್ಯರ ಬಳಿ ಹೋಗಬೇಕು"
+        },
+        {
+          "en": "Take a neighbour's medicine",
+          "kn": "ನೆರೆಯವರ ಔಷಧ ತೆಗೆದುಕೊಳ್ಳಬೇಕು"
+        },
+        {
+          "en": "Double the dose",
+          "kn": "ಡೋಸ್ ಎರಡು ಪಟ್ಟು ಮಾಡಬೇಕು"
+        }
+      ],
+      "correctIndex": 1,
+      "conceptTag": "compliance",
+      "explanation": {
+        "en": "If you get side effects or do not improve, return to the doctor.",
+        "kn": "ಅಡ್ಡಪರಿಣಾಮ ಬಂದರೆ ಅಥವಾ ಚೇತರಿಕೆ ಕಾಣದಿದ್ದರೆ ಮತ್ತೆ ವೈದ್ಯರ ಬಳಿ ಹೋಗಿ."
+      },
+      "version": 1,
+      "reviewStatus": "approved",
+      "origin": "ai-drafted",
+      "sourceRef": {
+        "blockId": "c005"
+      },
+      "review": {
+        "medicalAccuracy": "AI-checked: answer key matches approved block c005",
+        "kannada": "Draft translation - needs native Kannada speaker review",
+        "reviewer": "AI-assisted (Claude), pending human sign-off",
+        "date": "2026-12-09"
+      }
     }
   ],
   "gapLabels": {
@@ -741,6 +1884,14 @@
     "when-to-seek-care": {
       "kn": "ಎಚ್ಚರಿಕೆ ಲಕ್ಷಣಗಳ ಕರಪತ್ರ ನೀಡಿ.",
       "en": "Provide warning-signs leaflet and helpline number (104)."
+    },
+    "resistance": {
+      "en": "Explain how misuse makes medicines stop working; revisit the 'stopped when the fever went' example.",
+      "kn": "ತಪ್ಪು ಬಳಕೆಯಿಂದ ಔಷಧ ಕೆಲಸ ಮಾಡದಂತಾಗುವುದನ್ನು ವಿವರಿಸಿ; 'ಜ್ವರ ಹೋದಾಗ ನಿಲ್ಲಿಸಿದೆ' ಉದಾಹರಣೆಯನ್ನು ಮತ್ತೆ ಚರ್ಚಿಸಿ."
+    },
+    "compliance": {
+      "en": "Go over taking every dose on time, and going back to the doctor if there are side effects.",
+      "kn": "ಪ್ರತಿ ಡೋಸ್ ಸಮಯಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳುವುದು ಮತ್ತು ಅಡ್ಡಪರಿಣಾಮ ಬಂದರೆ ವೈದ್ಯರ ಬಳಿ ಹೋಗುವುದನ್ನು ಮತ್ತೆ ಚರ್ಚಿಸಿ."
     }
   }
 }

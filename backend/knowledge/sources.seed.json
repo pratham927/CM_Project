@@ -210,7 +210,44 @@
         "method": "AI-assisted review against identified publisher text",
         "clinicalApproval": false
       }
+    },
+    {
+      "id": "reviewed-ncdc-posters-general-public",
+      "title": "NCDC antibiotic awareness posters for the general public (project summary)",
+      "publisher": "National Centre for Disease Control, MoHFW, Government of India",
+      "url": "https://ncdc.mohfw.gov.in/includes/About/AMR/generalpublic.php",
+      "file": "reviewed-ncdc-posters-general-public.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Posters-General-Public-Eng.pdf, all 13 posters (text layer read 2026-12-09)",
+      "sha256": "8d1eadcff0ba121564ae4c6ba9f5d450b6222c168763d958c73e21219ca2c5f0",
+      "origin": "AI-assisted source/scope review, 2026-12-09, at the project member's request (item 3.5). Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-09",
+        "scope": "Public awareness messages only: when antibiotics do and do not help, prescription-only use, no sharing or substitution, how resistance develops, prevention habits. No medicine names, doses or images.",
+        "catalogId": "ncdc-posters-general-public",
+        "method": "AI-assisted review of the posters' text layer against the publisher PDF",
+        "clinicalApproval": false
+      }
+    },
+    {
+      "id": "reviewed-ncdc-posters-hand-hygiene",
+      "title": "NCDC hand hygiene posters (project summary)",
+      "publisher": "National Centre for Disease Control, MoHFW, Government of India",
+      "url": "https://ncdc.mohfw.gov.in/includes/About/AMR/generalpublic.php",
+      "file": "reviewed-ncdc-posters-hand-hygiene.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Posters-Hand-Hygiene-Eng.pdf, all 8 posters (text layer read 2026-12-09)",
+      "sha256": "441da58ca5a749f392c5d71a3fc759106ae8eb1f4642299e4bb473416744224a",
+      "origin": "AI-assisted source/scope review, 2026-12-09, at the project member's request (item 3.5). Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-09",
+        "scope": "Hand hygiene messages and key handwashing times only. No images or logos.",
+        "catalogId": "ncdc-posters-hand-hygiene",
+        "method": "AI-assisted review of the posters' text layer against the publisher PDF",
+        "clinicalApproval": false
+      }
     }
   ]
 }
-

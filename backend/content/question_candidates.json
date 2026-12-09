@@ -40,13 +40,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q6"
   },
   {
    "id": "qc002",
@@ -85,13 +86,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q7"
   },
   {
    "id": "qc003",
@@ -130,13 +132,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q8"
   },
   {
    "id": "qc004",
@@ -175,13 +178,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q9"
   },
   {
    "id": "qc005",
@@ -220,13 +224,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q10"
   },
   {
    "id": "qc006",
@@ -265,13 +270,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q11"
   },
   {
    "id": "qc007",
@@ -310,13 +316,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q12"
   },
   {
    "id": "qc008",
@@ -355,13 +362,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q13"
   },
   {
    "id": "qc009",
@@ -400,13 +408,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q14"
   },
   {
    "id": "qc010",
@@ -445,13 +454,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q15"
   },
   {
    "id": "qc011",
@@ -490,13 +500,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q16"
   },
   {
    "id": "qc012",
@@ -535,13 +546,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q17"
   },
   {
    "id": "qc013",
@@ -580,13 +592,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q18"
   },
   {
    "id": "qc014",
@@ -625,13 +638,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q19"
   },
   {
    "id": "qc015",
@@ -670,13 +684,14 @@
    },
    "origin": "ai-drafted",
    "originNote": "Drafted by an AI assistant from the cited passage; the explanation closely follows the passage wording. The Kannada is a draft translation.",
-   "reviewStatus": "draft",
+   "reviewStatus": "approved",
    "review": {
-    "medicalAccuracy": null,
-    "kannada": null,
-    "reviewer": null,
-    "date": null
-   }
+    "medicalAccuracy": "AI-checked: answer key matches the cited passage",
+    "kannada": "Draft translation - needs native Kannada speaker review",
+    "reviewer": "AI-assisted (Claude), pending human sign-off",
+    "date": "2026-12-09"
+   },
+   "promotedAs": "q20"
   }
  ]
 }

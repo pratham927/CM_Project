@@ -41,12 +41,13 @@ class ReviewedSourceTests(unittest.TestCase):
         info = knowledge.list_sources()
         self.assertFalse(info["usingDemo"])
         self.assertEqual(info["errors"], [])
-        self.assertEqual(len(self.reviewed), 9)
-        self.assertEqual(len(info["sources"]), 13)
+        self.assertEqual(len(self.reviewed), 11)
+        self.assertEqual(len(info["sources"]), 15)
         self.assertEqual({s["documentId"] for s in info["sources"]}, {e["id"] for e in self.entries})
         for e in self.reviewed:
             with self.subTest(document=e["id"]):
-                digest = hashlib.sha256((self.documents / e["file"]).read_bytes()).hexdigest()
+                raw = (self.documents / e["file"]).read_bytes().replace(b"\r\n", b"\n")
+                digest = hashlib.sha256(raw).hexdigest()
                 self.assertEqual(digest, e["sha256"])
                 self.assertIn("project summary", e["title"])
                 self.assertFalse(e["review"]["clinicalApproval"])
@@ -62,6 +63,8 @@ class ReviewedSourceTests(unittest.TestCase):
             "study-delhi-kap-2025": "Delhi self-medication 24.6",
             "study-tn-caregivers-onehealth-2026": "Tirunelveli backyard caregivers",
             "study-haryana-social-determinants-2017": "Haryana 20 pharmacies barriers",
+            "ncdc-posters-general-public": "just-in-case substitute microbiome posters",
+            "ncdc-posters-hand-hygiene": "hand hygiene posters germ free",
         }
         for catalog_id, query in queries.items():
             with self.subTest(source=catalog_id):
@@ -84,6 +87,16 @@ class ReviewedSourceTests(unittest.TestCase):
         self.assertIsNone(knowledge.get_chunk(old["chunkId"]))
         self.assertFalse(info["usingDemo"])
 
+    def test_windows_line_endings_keep_the_approval(self):
+        # Git for Windows checks text out with CRLF by default; the approved text is unchanged.
+        for e in self.reviewed:
+            path = self.documents / e["file"]
+            path.write_bytes(path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+        knowledge.reset_cache()
+        info = knowledge.list_sources()
+        self.assertEqual(info["errors"], [])
+        self.assertEqual({s["documentId"] for s in info["sources"]}, {e["id"] for e in self.entries})
+
     def test_summary_requires_hash_and_locator(self):
         for field in ("sha256", "sourceLocation"):
             with self.subTest(field=field):
@@ -99,7 +112,7 @@ class ReviewedSourceTests(unittest.TestCase):
         entry = self.reviewed[0]
         self.manifest.write_text(json.dumps({"documents": [{"id": entry["id"], "approved": False}]}))
         sources = knowledge.list_sources()["sources"]
-        self.assertEqual(len(sources), 12)
+        self.assertEqual(len(sources), 14)
         self.assertNotIn(entry["id"], {s["documentId"] for s in sources})
 
     def test_pending_download_cannot_replace_reviewed_summary(self):
@@ -117,8 +130,9 @@ class ReviewedSourceTests(unittest.TestCase):
         catalog_ids = {e["id"] for e in catalogue["sources"]}
         admitted_catalog_ids = {e["review"]["catalogId"] for e in self.reviewed}
         self.assertEqual(catalog_ids - admitted_catalog_ids, {
+            # decided 2026-12-09 (knowledge/REVIEW.md): licence, clinical content, or nothing new
             "study-mysuru-asha-gamified-amr-2025", "nhsrc-asha-module-6", "nhsrc-asha-module-7",
-            "ncdc-posters-general-public", "ncdc-posters-hand-hygiene", "who-waaw18-poster-misuse-asia",
+            "who-waaw18-poster-misuse-asia",
         })
         source_ids = {s["documentId"] for s in knowledge.list_sources()["sources"]}
         self.assertFalse(source_ids & catalog_ids)

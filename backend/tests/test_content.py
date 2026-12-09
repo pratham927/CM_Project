@@ -61,3 +61,20 @@ def test_indexes_point_at_real_modules():
     assert set(DATA["moduleConcepts"]) <= MODULES
     for tag, text in {**DATA["gapLabels"], **DATA["followUps"]}.items():
         assert text["en"].strip() and KANNADA.search(text["kn"]), f"{tag}: missing en or kn text"
+
+
+def test_every_gap_concept_has_questions_and_a_follow_up():
+    # the summary agent reports gaps by these concepts; each needs enough questions to measure it
+    # and a follow-up the ASHA can act on
+    approved = [q for q in QUIZ if q["reviewStatus"] == "approved"]
+    for tag in DATA["gapLabels"]:
+        n = sum(q["conceptTag"] == tag for q in approved)
+        assert n >= 3, f"{tag}: only {n} approved questions (need 3)"
+        assert tag in DATA["followUps"], f"{tag}: no follow-up"
+
+
+def test_ai_checked_questions_say_so():
+    # questions promoted without a human reviewer must carry that note until a person signs off
+    for q in QUIZ:
+        if q.get("origin", "").startswith(("ai-drafted", "promoted")):
+            assert "kannada" in q.get("review", {}), f"{q['id']}: missing review note"
