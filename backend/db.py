@@ -91,6 +91,18 @@ class VisitRow(Base):
     created_at: Mapped[str] = mapped_column(String(40))
 
 
+class ProfileRow(Base):
+    # display details an ASHA worker edits on /profile; stored server-side so they follow the account
+    __tablename__ = "profiles"
+    username: Mapped[str] = mapped_column(ForeignKey("users.username"), primary_key=True)
+    name: Mapped[str] = mapped_column(String(100))
+    block: Mapped[str] = mapped_column(String(60), default="")
+    district: Mapped[str] = mapped_column(String(60), default="")
+    lang: Mapped[str] = mapped_column(String(4), default="kn")
+    created_at: Mapped[str] = mapped_column(String(40))
+    updated_at: Mapped[str] = mapped_column(String(40))
+
+
 _lock = threading.Lock()
 _maker: Optional[sessionmaker] = None
 

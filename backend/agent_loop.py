@@ -17,7 +17,7 @@ from agents import safety_controller
 from services import openai_client
 
 log = logging.getLogger("agent_loop")
-DB_PATH = Path(__file__).resolve().parent / "agent_sessions.db"
+DB_PATH = config.DATA_DIR / "agent_sessions.db"
 _INIT_LOCK = threading.Lock()
 _LOCKS: Dict[str, asyncio.Lock] = {}
 _LOCKS_GUARD = threading.Lock()

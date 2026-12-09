@@ -8,6 +8,7 @@ import { getSession, approvePlan, submitAnswers, askQuestion, completeSession, r
 import { recordGap, getDueReviews } from "@/lib/spaced-repetition";
 import { incrementSessions } from "@/lib/profile-store";
 import { useUser } from "@/lib/auth-client";
+import SessionTrace from "@/components/SessionTrace";
 
 // hold: safety hold at start, or a reloaded session that can only be finished
 type Phase = "loading" | "planning" | "approval" | "teaching" | "quiz" | "summary" | "hold";
@@ -428,7 +429,7 @@ function SessionContent() {
             </div>
             <div className="card-elevated mb-3">
               <div className="flex justify-between items-start mb-4">
-                <p className={`font-bold ${fk}`} style={{fontSize:"1rem",lineHeight:1.5,flex:1}}>{pick(currentQ.question,contentLang)}</p>
+                <p data-testid="quiz-question" className={`font-bold ${fk}`} style={{fontSize:"1rem",lineHeight:1.5,flex:1}}>{pick(currentQ.question,contentLang)}</p>
                 <button onClick={()=>handleSpeak(pick(currentQ.question,contentLang)+". "+currentQ.options.map((o,j)=>`${String.fromCharCode(65+j)}. ${pick(o,contentLang)}`).join(". "))}
                   style={{background:"none",border:"2px solid var(--sky-600)",borderRadius:20,padding:"4px 10px",cursor:"pointer",color:"var(--sky-600)",fontSize:"0.78rem",fontWeight:600,marginLeft:8,flexShrink:0}}>
                   🔊
@@ -522,6 +523,7 @@ function SessionContent() {
                 🤖 {pick(summary.note,contentLang)}
                 {summary.sourcesCited.length>0&&<div className="mt-1">📚 {summary.sourcesCited.map(x=>x.name).join(" · ")}</div>}
               </div>
+              <SessionTrace sessionId={sessionId} lang={lang} />
             </div>
             {/* Action buttons */}
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:10}}>

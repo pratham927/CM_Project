@@ -26,6 +26,19 @@ function redacted(value: unknown): unknown {
   return value;
 }
 
+function KeyCheckNote({ check, options }: { check: DraftQuestion["keyCheck"]; options: string[] }) {
+  // advisory: a second model call answered from the quotes alone; only disagreement or doubt is shown
+  if (!check || check.status === "agrees") return null;
+  const text = check.status === "disagrees"
+    ? `Answer-key check disagrees: from the quoted passage alone it picked option ${(check.checkerAnswer ?? 0) + 1} (“${options[check.checkerAnswer ?? 0] ?? ""}”). Check the answer before publishing.`
+    : check.status === "undecided"
+      ? "Answer-key check could not confirm the answer from the quoted passage. Check that the quote really supports it."
+      : "Answer-key check did not run for this question. Check the answer against the quote yourself.";
+  return <p className="qb-keycheck" role="status" data-testid="key-check-warning">
+    <strong>⚠ </strong>{text}{check.reason && check.status !== "error" ? <> <em>Reason given: {check.reason}</em></> : null}
+  </p>;
+}
+
 function CitationBlock({ citations }: { citations: DraftQuestion["citations"] }) {
   return <div className="qb-citations"><h4>Retrieved citations</h4>
     {citations.map((citation, index) => <div className="qb-citation" key={`${citation.chunkId}-${index}`}>
@@ -254,6 +267,7 @@ function BuilderContent() {
               <h3>{question.question}</h3>
               <ol className="qb-options">{question.options.map((option, optionIndex) => <li key={`${optionIndex}-${option}`}>{option}{optionIndex === question.correctIndex && <strong className="qb-answer-key"> · Proposed answer</strong>}</li>)}</ol>
               <p className="qb-explanation"><strong>Proposed explanation:</strong> {question.explanation}</p>
+              <KeyCheckNote check={question.keyCheck} options={question.options} />
               <details className="qb-source-toggle"><summary>Source quote ({question.citations.length})</summary><CitationBlock citations={question.citations} /></details>
               <div className="qb-buttons mt-3"><button type="button" className="btn btn-outline" disabled={busy || Boolean(editor) || draft.state === "BLOCKED"} onClick={() => setEditor(editorFor(question))}>Edit question</button>
                 <button type="button" className="btn btn-outline" disabled={busy || Boolean(editor) || draft.state === "BLOCKED"} onClick={() => regenerateOne(question)}>Regenerate question</button></div>
@@ -305,6 +319,7 @@ function BuilderContent() {
       .qb-options { padding-left:23px; line-height:1.8; }
       .qb-answer-key { color:var(--primary); }
       .qb-explanation { margin-top:12px; line-height:1.65; }
+      .qb-keycheck { margin-top:10px; padding:8px 12px; border-left:4px solid #d4a106; background:#fff8db; color:#5c4500; border-radius:6px; line-height:1.55; font-size:.9rem; }
       .qb-citations { border-top:1px solid var(--border); margin-top:14px; padding-top:10px; }
       .qb-citations h4 { color:var(--primary); font-size:.85rem; }
       .qb-citation { border-left:3px solid var(--green-600); padding:5px 10px; margin:9px 0; display:grid; gap:5px; font-size:.83rem; }

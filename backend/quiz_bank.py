@@ -11,13 +11,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
+from pydantic import BaseModel, Field
+
 import config
 import knowledge
 from agents import safety_controller
 from services import openai_client
 
 log = logging.getLogger("quiz_bank")
-DB_PATH = Path(__file__).resolve().parent / "quiz_bank.db"
+DB_PATH = config.DATA_DIR / "quiz_bank.db"
 _INIT_LOCK = threading.Lock()
 _LOCKS: Dict[str, asyncio.Lock] = {}
 _LOCKS_GUARD = threading.Lock()
@@ -266,6 +268,56 @@ def _validate_batch(title: Any, questions: Any, evidence: Sequence[Dict[str, Any
     return title.strip(), validated
 
 
+class _KeyVerdict(BaseModel):
+    answerIndex: Optional[int] = Field(description="0-based index of the option the passages support, or null if they do not decide it")
+    reason: str = Field(description="one short sentence")
+
+
+_KEY_CHECK_SYSTEM = (
+    "You check multiple-choice questions for a health-education quiz. Answer using ONLY the quoted passages, "
+    "not your own knowledge. Pick the option the passages support. If the passages do not clearly decide "
+    "between the options, return answerIndex null.")
+
+
+def _key_check_prompt(question: Dict[str, Any]) -> str:
+    options = "\n".join(f"{i}. {option}" for i, option in enumerate(question["options"]))
+    quotes = "\n".join(f"- \"{c['quote']}\" ({c.get('documentId')})" for c in question["citations"])
+    return f"Passages:\n{quotes}\n\nQuestion: {question['question']}\nOptions:\n{options}"
+
+
+async def _check_one_key(question: Dict[str, Any]) -> Dict[str, Any]:
+    try:
+        verdict = await openai_client.generate_structured(
+            _key_check_prompt(question), _KeyVerdict, system=_KEY_CHECK_SYSTEM,
+            model=config.QUIZ_KEY_CHECK_MODEL, max_tokens=400)
+    except Exception as exc:  # the check is advisory: a failure never blocks the draft
+        return {"status": "error", "checkerAnswer": None, "reason": _safe_error(exc) if not isinstance(exc, RuntimeError) else str(exc)}
+    answer = verdict.answerIndex
+    if answer is None or not 0 <= answer < len(question["options"]):
+        status = "undecided"
+        answer = None
+    else:
+        status = "agrees" if answer == question["correctIndex"] else "disagrees"
+    return {"status": status, "checkerAnswer": answer, "reason": verdict.reason.strip()[:300]}
+
+
+async def _check_answer_keys(draft: Dict[str, Any], question_ids: Sequence[str]) -> None:
+    """Ask a second model call to answer each new question from its quotes alone; flag any disagreement.
+
+    Advisory only: the result is shown to the reviewing ASHA as keyCheck on the question and never changes
+    the answer key, the draft state, or the generation call budget."""
+    if not config.QUIZ_KEY_CHECK:
+        return
+    targets = [q for q in draft["questions"] if q["id"] in set(question_ids)]
+    results = await asyncio.gather(*(_check_one_key(q) for q in targets))
+    for question, result in zip(targets, results):
+        question["keyCheck"] = result
+    _trace(draft, "key_check", "answer_key_checker", {
+        "checked": len(targets),
+        "flagged": [q["id"] for q, r in zip(targets, results) if r["status"] != "agrees"],
+        "results": {q["id"]: r for q, r in zip(targets, results)}})
+
+
 def _get(obj: Any, key: str, default: Any = None) -> Any:
     return obj.get(key, default) if isinstance(obj, dict) else getattr(obj, key, default)
 
@@ -430,6 +482,10 @@ async def _generate(draft: Dict[str, Any], operation: str, *, requested_count: i
             messages.append({"type": "function_call_output", "call_id": call_id,
                              "output": json.dumps(result, ensure_ascii=False)})
             if proposed and not tool_error:
+                checked = [question_id] if operation == "regenerate_question" else [q["id"] for q in draft["questions"]]
+                await _check_answer_keys(draft, checked)
+                draft["updatedAt"] = _now()
+                _save_draft(draft)
                 return
     draft["state"] = "BLOCKED"
     draft["error"] = ("No approved source evidence was retrieved. Broaden the topic or add an approved source."

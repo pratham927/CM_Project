@@ -12,6 +12,14 @@ export interface DraftQuestion {
   explanation: string;
   conceptTag: string;
   citations: Citation[];
+  // advisory second opinion on the answer key, from the passages alone; absent after a manual edit
+  keyCheck?: KeyCheck;
+}
+
+export interface KeyCheck {
+  status: "agrees" | "disagrees" | "undecided" | "error";
+  checkerAnswer: number | null;
+  reason: string;
 }
 
 export interface QuestionInput {

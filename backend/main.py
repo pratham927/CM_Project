@@ -14,6 +14,7 @@ from api.agent import router as agent_router
 from api.dashboard import router as dashboard_router
 from api.session import router as session_router
 from api.quizzes import router as quizzes_router
+from api.profile import router as profile_router
 from schemas import AgentNote, LessonModule, LessonPlan, PlanRequest
 from services import bedrock
 
@@ -42,6 +43,7 @@ app.include_router(dashboard_router)
 app.include_router(content_router)
 app.include_router(agent_router)
 app.include_router(quizzes_router)
+app.include_router(profile_router)
 
 PLAN_SYSTEM = (
     "You are the Planning Agent for an ASHA health-worker tutor about antibiotics and AMR. "

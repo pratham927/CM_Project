@@ -7,7 +7,7 @@ import { useLang, getLang } from "@/lib/prefs";
 import { SiteHeader, SiteFooter, PageBanner } from "@/components/SiteChrome";
 import { tr } from "@/lib/prefs";
 import { useUser } from "@/lib/auth-client";
-import { getMySessions, getMyVisits } from "@/lib/api-client";
+import { getServerProfile, saveServerProfile, deleteServerProfile, pick, type ConceptGap } from "@/lib/api-client";
 
 const T = {
   kn: {
@@ -74,11 +74,28 @@ export default function ProfilePage() {
   const [saved, setSaved] = useState(false);
   const user = useUser();
   const [counts, setCounts] = useState<{ sessions: number; completed: number; visits: number } | null>(null);
+  const [gaps, setGaps] = useState<ConceptGap[]>([]);
+  const [onServer, setOnServer] = useState<boolean | null>(null);  // null: account not reachable
 
+  // the account copy wins; a profile only on this device is moved to the account once
   useEffect(() => {
-    Promise.all([getMySessions(), getMyVisits()])
-      .then(([s, v]) => setCounts({ sessions: s.length, completed: s.filter((x) => x.state === "COMPLETED").length, visits: v.length }))
-      .catch(() => setCounts(null));
+    let live = true;
+    (async () => {
+      try {
+        let sp = await getServerProfile();
+        const local = getProfile();
+        if (!sp.saved && local) sp = await saveServerProfile({ name: local.name, block: local.block, district: local.district, lang: local.lang });
+        if (!live) return;
+        setCounts(sp.stats); setGaps(sp.gaps); setOnServer(true);
+        if (sp.saved) {
+          const p = saveProfile({ name: sp.name, block: sp.block, district: sp.district, lang: sp.lang });
+          setProfile(p); setName(sp.name); setBlock(sp.block); if (sp.district) setDistrict(sp.district); setLang(sp.lang);
+        }
+      } catch {
+        if (live) setOnServer(null);
+      }
+    })();
+    return () => { live = false; };
   }, []);
 
   // a new local profile starts from the account details
@@ -103,11 +120,14 @@ export default function ProfilePage() {
   const t = T[uiLang];
   const fontClass = uiLang === "kn" ? "kn" : "";
 
-  function handleSave() {
+  async function handleSave() {
     if (!name.trim()) return;
-    const p = saveProfile({ name: name.trim(), block: block.trim(), district, lang });
+    const details = { name: name.trim(), block: block.trim(), district, lang };
+    const p = saveProfile(details);  // local copy keeps the greeting working offline
     setAppLang(lang);  // the preferred language chosen here becomes the app language
     setProfile(p);
+    try { const sp = await saveServerProfile(details); setCounts(sp.stats); setGaps(sp.gaps); setOnServer(true); }
+    catch { setOnServer(null); }
     setSaved(true);
     setTimeout(() => { setSaved(false); router.push("/"); }, 1200);
   }
@@ -115,6 +135,7 @@ export default function ProfilePage() {
   function handleClear() {
     if (confirm("Clear your profile?")) {
       clearProfile();
+      deleteServerProfile().catch(() => setOnServer(null));
       setProfile(null);
       setName(""); setBlock(""); setDistrict("Bengaluru Urban"); setLang("kn");
     }
@@ -191,11 +212,28 @@ export default function ProfilePage() {
                 {profile && <div className="text-xs text-muted">{t.since}: {new Date(profile.createdAt).toLocaleDateString("en-IN")}</div>}
               </div>
             )}
+            {gaps.length > 0 && (
+              <div className="card" data-testid="profile-gaps">
+                <h2 className={`card-title ${fontClass}`}>🧩 {L("ಮನೆಯವರಿಗೆ ಕಷ್ಟವಾದ ವಿಷಯಗಳು", "Topics households found hard", "परिवारों को कठिन लगे विषय")}</h2>
+                <ul className="profile-gaps">
+                  {gaps.slice(0, 6).map((g) => (
+                    <li key={g.conceptTag}>
+                      <span className={fontClass}>{pick(g.label, uiLang === "kn" ? "kn" : "en")}</span>
+                      <span className="text-muted text-xs">{g.correct}/{g.asked} {L("ಸರಿ", "correct", "सही")}</span>
+                      {g.stillOpen && <span className={`badge badge-amber ${fontClass}`}>{L("ಮತ್ತೆ ಚರ್ಚಿಸಿ", "revisit", "फिर से")}</span>}
+                    </li>
+                  ))}
+                </ul>
+                <div className="text-xs text-muted">{L("ನಿಮ್ಮ ಅಧಿವೇಶನಗಳ ರಸಪ್ರಶ್ನೆ ಉತ್ತರಗಳಿಂದ.", "From the quiz answers in your sessions.", "आपके सत्रों के प्रश्न उत्तरों से।")}</div>
+              </div>
+            )}
             <div className="card" style={{ display: "flex", gap: 14, alignItems: "center" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/img/step3.svg" alt="" width={64} height={64} />
               <div className={`text-sm ${fontClass}`} style={{ lineHeight: 1.6 }}>
-                <strong>{L("ಈ ವಿವರಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ", "These display details stay on this device", "ये विवरण इसी डिवाइस पर रहते हैं")}</strong><br />
+                <strong data-testid="profile-storage">{onServer
+                  ? L("ಈ ವಿವರಗಳು ನಿಮ್ಮ ಖಾತೆಯಲ್ಲಿ ಉಳಿಯುತ್ತವೆ", "These details are saved to your account", "ये विवरण आपके खाते में सहेजे जाते हैं")
+                  : L("ಖಾತೆ ಸಿಗಲಿಲ್ಲ: ವಿವರಗಳು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ", "Account not reachable: details are kept on this device only", "खाता नहीं मिला: विवरण केवल इस डिवाइस पर")}</strong><br />
                 <span className="text-muted">{L(
                   "ಹೆಸರು ಮತ್ತು ಬ್ಲಾಕ್ ಅನ್ನು ಸ್ವಾಗತ ಸಂದೇಶ ಮತ್ತು ಪ್ರಮಾಣಪತ್ರಕ್ಕಾಗಿ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ.",
                   "Your name and block are only used for the welcome message and the certificate.",

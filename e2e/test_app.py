@@ -1,6 +1,13 @@
+import json
 import re
+from pathlib import Path
 
 from playwright.sync_api import Page, expect
+
+# test oracle: the approved bank on disk gives the correct option for the English question on screen
+_BANK = json.loads((Path(__file__).resolve().parent.parent / "backend" / "content" / "modules.json")
+                   .read_text(encoding="utf-8"))["quiz"]
+_KEY = {q["question"]["en"].strip(): q["correctIndex"] for q in _BANK}
 
 
 DEMO = {"asha": ("asha", "asha123"), "asha2": ("asha2", "asha123"), "supervisor": ("supervisor", "super123")}
@@ -51,6 +58,14 @@ def go_to_quiz(page: Page) -> None:
     page.wait_for_selector("#quiz-opt-0")
 
 
+def correct_option(page: Page) -> int:
+    return _KEY[page.get_by_test_id("quiz-question").inner_text().strip()]
+
+
+def wrong_option(page: Page) -> int:
+    return (correct_option(page) + 1) % page.locator(".quiz-option").count()
+
+
 def answer_current(page: Page, option: int) -> str:
     page.click(f"#quiz-opt-{option}")
     btn = page.wait_for_selector("#next-question-btn")
@@ -63,7 +78,7 @@ def test_full_session_reaches_summary(page: Page):
     expect(page.locator(".cb-source").first).to_contain_text("SRC-")  # verified source id shown
     go_to_quiz(page)
     for _ in range(10):  # the tutor may add questions; stop at the summary button
-        label = answer_current(page, 1)  # B is correct for every question in the current bank
+        label = answer_current(page, correct_option(page))
         page.click("#next-question-btn")
         if "Summary" in label:
             break
@@ -75,7 +90,7 @@ def test_wrong_answer_lowers_level_and_shows_reinforcement(page: Page):
     start_session(page)
     approve(page)
     go_to_quiz(page)
-    answer_current(page, 0)
+    answer_current(page, wrong_option(page))
     expect(page.locator(".quiz-option.incorrect")).to_have_count(1)
     expect(page.get_by_text("📖").first).to_be_visible()  # reinforcement block from the retrieval agent
     expect(page.locator(".badge", has_text="easy").first).to_be_visible()
@@ -180,6 +195,23 @@ def test_profile_does_not_override_chosen_language(page: Page):
     expect(page.locator("#lang-en")).to_have_attribute("aria-pressed", "true")  # previously the profile reset it to Kannada
 
 
+def test_profile_is_saved_to_the_account(page: Page):
+    sign_in(page, "asha2")  # asha2, so the main demo account's profile is left alone
+    page.goto("/profile")
+    page.click("#lang-en")
+    page.fill("#input-name", "E2E Savitha")
+    page.click("#pref-lang-en")  # the profile's language becomes the app language on save
+    page.click("#save-profile-btn")
+    expect(page).to_have_url(re.compile(r"/$"))
+    # another device: nothing in this browser, the account still has it
+    page.evaluate("localStorage.removeItem('amr_jagruti_profile')")
+    page.goto("/profile")
+    expect(page.locator("#input-name")).to_have_value("E2E Savitha")
+    expect(page.get_by_test_id("profile-storage")).to_contain_text("saved to your account")
+    page.request.delete("/api/profile")
+    page.evaluate("localStorage.removeItem('amr_jagruti_profile')")
+
+
 def test_text_size_persists(page: Page):
     page.goto("/")
     page.click("#text-lg")
@@ -247,10 +279,14 @@ def test_visit_linked_to_session_takes_the_household_score(page: Page):
     approve(page)
     go_to_quiz(page)
     for _ in range(10):
-        label = answer_current(page, 1)
+        label = answer_current(page, correct_option(page))
         page.click("#next-question-btn")
         if "Summary" in label:
             break
+    trace = page.get_by_test_id("session-trace")
+    trace.locator("summary").click()
+    expect(trace).to_contain_text("Planning agent")
+    expect(trace).to_contain_text("Summary agent")
     page.click("#log-visit-btn")
     expect(page).to_have_url(re.compile(r"/visits\?session="))
     page.fill("#visit-family", "House 7")
@@ -271,5 +307,11 @@ def test_quiz_question_text_sits_inside_its_card(page: Page):
     page.get_by_role("button", name=re.compile("Start this quiz")).click()
     card = page.locator(".ql-question").first
     legend = card.locator("legend")
-    cb, lb = card.bounding_box(), legend.bounding_box()
-    assert lb["y"] >= cb["y"] + 4  # previously the legend sat on the card's top border
+    expect(legend).to_be_visible()  # wait for the questions to render before measuring
+    # once the card is laid out (non-zero height), its legend must start inside it, not on its top border
+    page.wait_for_function("""() => {
+        const c = document.querySelector('.ql-question'), l = c && c.querySelector('legend');
+        if (!c || !l) return false;
+        const a = c.getBoundingClientRect(), b = l.getBoundingClientRect();
+        return a.height > 0 && b.height > 0 && b.y >= a.y + 4;
+    }""", timeout=10000)  # previously the legend sat on the card's top border

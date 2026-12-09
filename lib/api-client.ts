@@ -109,6 +109,15 @@ export interface SessionRecord {
   summary: SessionSummary | null;
   ashaId?: string | null;
   ashaName?: string | null;
+  log?: Handoff[];  // audit trail of agent handoffs, oldest first
+}
+
+export interface Handoff {
+  at: string;
+  source: string;
+  target: string;
+  action: string;
+  data: Record<string, unknown>;
 }
 
 export interface Health {
@@ -216,6 +225,33 @@ export interface VisitInput {
 export function getMyVisits() { return call<Visit[]>("/api/visits"); }
 export function addVisit(input: VisitInput) { return call<Visit>("/api/visits", input); }
 export function deleteVisit(id: string) { return call<{ ok: boolean }>(`/api/visits/${encodeURIComponent(id)}`, undefined, "DELETE"); }
+
+// ── ASHA profile (stored with the account) ───────────────────────────────────
+
+export interface ProfileDetails { name: string; block: string; district: string; lang: Lang; }
+
+export interface ConceptGap {
+  conceptTag: string;
+  label: Bilingual;
+  asked: number;
+  correct: number;
+  accuracyPercent: number | null;
+  stillOpen: boolean;  // the latest completed session that tested it still listed it as a gap
+  lastSeen: string | null;
+}
+
+export interface ServerProfile extends ProfileDetails {
+  username: string;
+  saved: boolean;  // false: nothing saved yet, details come from the account
+  createdAt: string | null;
+  updatedAt: string | null;
+  stats: { sessions: number; completed: number; visits: number };
+  gaps: ConceptGap[];
+}
+
+export function getServerProfile() { return call<ServerProfile>("/api/profile"); }
+export function saveServerProfile(details: ProfileDetails) { return call<ServerProfile>("/api/profile", details, "PUT"); }
+export function deleteServerProfile() { return call<{ ok: boolean }>("/api/profile", undefined, "DELETE"); }
 
 // ── supervisor dashboard ─────────────────────────────────────────────────────
 

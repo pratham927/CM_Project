@@ -785,6 +785,8 @@ html[data-text-size="lg"] { font-size: 18.5px; }
 .empty-state img { width: 150px; height: 150px; border-radius: 50%; margin-bottom: 12px; }
 
 .profile-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; align-items: start; }
+.profile-gaps { list-style:none; padding:0; margin:0 0 8px; display:grid; gap:6px; }
+.profile-gaps li { display:flex; gap:8px; align-items:center; justify-content:space-between; font-size:.88rem; border-bottom:1px solid var(--border); padding:4px 0; }
 .lang-choice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
 .dash-tabs { background: #fff; border-bottom: 1px solid #e3e8ef; overflow-x: auto; scrollbar-width: none; }

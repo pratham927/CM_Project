@@ -1,0 +1,37 @@
+# Render Blueprint for the FastAPI backend (see docs/DEPLOY.md). The Next.js frontend goes on Vercel.
+# Secrets (OPENAI_API_KEY, demo passwords) are marked sync:false: Render asks for them in its dashboard and
+# they are never stored in this file or in Git.
+services:
+  - type: web
+    name: amr-jagruti-backend
+    runtime: python
+    rootDir: backend
+    plan: starter              # a persistent disk needs a paid instance; the free plan wipes data on each deploy
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    disk:
+      name: amr-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: DATA_DIR
+        value: /var/data
+      - key: LLM_PROVIDER
+        value: openai
+      - key: OPENAI_MODEL
+        value: gpt-6-luna
+      - key: OPENAI_MOCK
+        value: "false"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false            # e.g. https://amr-jagruti.vercel.app
+      - key: SEED_DEMO_USERS
+        value: "true"          # set false once real accounts exist (python manage_users.py add ...)
+      - key: DEMO_ASHA_PASSWORD
+        sync: false
+      - key: DEMO_SUPERVISOR_PASSWORD
+        sync: false

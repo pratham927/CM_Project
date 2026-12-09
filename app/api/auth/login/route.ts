@@ -17,7 +17,10 @@ export async function POST(request: NextRequest) {
   if (!res.ok) return Response.json({ detail: data.detail ?? "sign-in failed" }, { status: res.status });
   (await cookies()).set(AUTH_COOKIE, data.token, {
     httpOnly: true, sameSite: "lax", path: "/", maxAge: 12 * 60 * 60,
-    secure: request.nextUrl.protocol === "https:",
+    // Secure over HTTPS; behind a hosting proxy the request may arrive as http with x-forwarded-proto: https.
+    // COOKIE_SECURE=true|false overrides the detection.
+    secure: process.env.COOKIE_SECURE ? process.env.COOKIE_SECURE === "true"
+      : request.nextUrl.protocol === "https:" || request.headers.get("x-forwarded-proto") === "https",
   });
   return Response.json({ user: data.user });
 }
