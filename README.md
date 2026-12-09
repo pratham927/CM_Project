@@ -132,6 +132,10 @@ Every generated activity pauses for **ASHA review**. The review screen shows the
 
 This experimental page is ASHA-only; its review and learner views share the ASHA's screen. Local session records persist across reloads and backend restarts.
 
+### Reviewed sources available on this branch
+
+The bundled retrieval corpus now includes nine source-linked English project summaries in addition to the four CDC excerpts. No per-machine download is needed for those summaries. [The source review record](backend/knowledge/REVIEW.md) identifies accepted sections, research limitations, and the six catalogue entries that remain excluded. Summaries are labelled as project paraphrases in titles and citation provenance; they are not official quotations or clinical endorsements. Full downloaded documents still require separate review, and generated quizzes still require ASHA approval.
+
 ### Adding documents later
 
 Four curated sources are bundled and registered in `backend/knowledge/sources.seed.json`. Each is a set of selected passages copied word for word from a public-domain CDC page:
@@ -693,3 +697,4 @@ Only add public-awareness material (NCDC, NAP-AMR 2.0, WHO awareness messages, N
 - **The local database is per person.** For one shared dashboard across several phones, the backend and database need to be hosted in one place.
 - **Profile display details and spaced-repetition gaps** are still kept in each browser's localStorage (visits and coverage are now on the backend).
 - The unused TypeScript mock agents and routes were removed in the mid-term update; they remain in git history.
+

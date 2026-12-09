@@ -39,6 +39,178 @@
       "approved": true,
       "provenance": "official-source-excerpt",
       "origin": "Selected passages copied from the official CDC page on 2026-11-16 (US federal public-domain text). Source admission for this demo is separate from ASHA approval of generated activities."
+    },
+    {
+      "id": "reviewed-who-amr-fact-sheet",
+      "title": "WHO AMR overview (project summary)",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/antimicrobial-resistance",
+      "file": "reviewed-who-amr-fact-sheet.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Key facts, Overview and A global concern (page dated 16 July 2026)",
+      "sha256": "060090ef9e335531f421b44ef9a984f2741fb6199c677ff0679d39c570ee613b",
+      "origin": "AI-assisted source/scope review, 2026-12-08, authorised by repository collaborator. Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-08",
+        "scope": "General awareness only; excluded treatment categories, drug-specific content and changing burden estimates.",
+        "catalogId": "who-amr-fact-sheet",
+        "method": "AI-assisted review against identified publisher text",
+        "clinicalApproval": false
+      }
+    },
+    {
+      "id": "reviewed-who-public-awareness-survey-2015",
+      "title": "WHO 2015 public-awareness survey (project summary)",
+      "publisher": "World Health Organization",
+      "url": "https://iris.who.int/bitstream/handle/10665/194460/9789241509817_eng.pdf",
+      "file": "reviewed-who-public-awareness-survey-2015.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Executive summary pp. 1–3; Methodology pp. 5–8",
+      "sha256": "c5f04d11b0f8d73f6342b117f08ab4c5f426e6f3abca3a3afcd4288887c6a746",
+      "origin": "AI-assisted source/scope review, 2026-12-08, authorised by repository collaborator. Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-08",
+        "scope": "Historical findings and misconception framing only; no copied questionnaire, current prevalence claim or automatic answer-key import.",
+        "catalogId": "who-public-awareness-survey-2015",
+        "method": "AI-assisted review against identified publisher text",
+        "clinicalApproval": false
+      }
+    },
+    {
+      "id": "reviewed-ncdc-nap-amr-2-0",
+      "title": "India NAP-AMR 2.0 awareness and One Health (project summary)",
+      "publisher": "National Centre for Disease Control, MoHFW, Government of India",
+      "url": "https://ncdc.mohfw.gov.in/wp-content/uploads/2025/11/National-Action-Plan-on-Antimicrobial-Resistance-2.0.pdf",
+      "file": "reviewed-ncdc-nap-amr-2-0.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "National strategy and strategic objective 1, printed pp. 31–35",
+      "sha256": "ecf97bffa2390b28910dab1498be3598c412f9f611a44dfdb4fffe4d05ddb583",
+      "origin": "AI-assisted source/scope review, 2026-12-08, authorised by repository collaborator. Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-08",
+        "scope": "Policy and education scope only; excluded treatment material, implementation schedules and claims that targets are achieved.",
+        "catalogId": "ncdc-nap-amr-2-0",
+        "method": "AI-assisted review against identified publisher text",
+        "clinicalApproval": false
+      }
+    },
+    {
+      "id": "reviewed-ncdc-nap-amr-2017",
+      "title": "India NAP-AMR 2017–2021 historical awareness policy (project summary)",
+      "publisher": "National Centre for Disease Control, MoHFW, Government of India",
+      "url": "https://ncdc.mohfw.gov.in/wp-content/uploads/2024/04/File645.pdf",
+      "file": "reviewed-ncdc-nap-amr-2017.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Sections 3.2–3.4, printed pp. 18–23",
+      "sha256": "06ac9435956316e0d093248d7dbf84b6fe6c4c34cb9d0cd174bc82b22e25cdc7",
+      "origin": "AI-assisted source/scope review, 2026-12-08, authorised by repository collaborator. Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-08",
+        "scope": "Historical context only, explicitly distinguished from NAP-AMR 2.0; no treatment guidance.",
+        "catalogId": "ncdc-nap-amr-2017",
+        "method": "AI-assisted review against identified publisher text",
+        "clinicalApproval": false
+      }
+    },
+    {
+      "id": "reviewed-nhsrc-asha-induction-module",
+      "title": "NHSRC ASHA community role and hygiene (project summary)",
+      "publisher": "National Health Systems Resource Centre, National Health Mission",
+      "url": "https://nhsrcindia.org/sites/default/files/2021-06/Induction%20Training%20Module%20for%20ASHA%20English.pdf",
+      "file": "reviewed-nhsrc-asha-induction-module.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Being an ASHA, printed pp. 7–11; hand hygiene, printed pp. 43–44",
+      "sha256": "86a735ece0d0055264ace2b55a6ad2a2022a5aa8ae0a00686ab8573db1504f69",
+      "origin": "AI-assisted source/scope review, 2026-12-08, authorised by repository collaborator. Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-08",
+        "scope": "Only roles, equitable access and soap-based hand hygiene. Excluded clinical-care chapters, medicine instructions, ash washing and absolute claims about nail length.",
+        "catalogId": "nhsrc-asha-induction-module",
+        "method": "AI-assisted review against identified publisher text",
+        "clinicalApproval": false
+      }
+    },
+    {
+      "id": "reviewed-nhsrc-asha-trainer-notes-induction",
+      "title": "NHSRC ASHA participatory training and listening (project summary)",
+      "publisher": "National Health Systems Resource Centre, National Health Mission",
+      "url": "https://nhsrcindia.org/sites/default/files/2021-05/Notes%20for%20ASHA%20Trainers%20-%20Induction%20Training%20Module%20English.pdf",
+      "file": "reviewed-nhsrc-asha-trainer-notes-induction.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Training methods, printed pp. 4–6; communication and listening, printed pp. 36–38",
+      "sha256": "30e10c0479be7bc3e1e23676e987b3167051366fbf9fb68015fa642b8833d52b",
+      "origin": "AI-assisted source/scope review, 2026-12-08, authorised by repository collaborator. Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-08",
+        "scope": "Teaching and communication skills only; excluded clinical demonstrations and treatment sections.",
+        "catalogId": "nhsrc-asha-trainer-notes-induction",
+        "method": "AI-assisted review against identified publisher text",
+        "clinicalApproval": false
+      }
+    },
+    {
+      "id": "reviewed-study-delhi-kap-2025",
+      "title": "Delhi 2025 antibiotic-awareness study (project summary)",
+      "publisher": "MDPI Antibiotics 14(12):1184; Rao S, Basu S, et al. DOI 10.3390/antibiotics14121184",
+      "url": "https://www.mdpi.com/2079-6382/14/12/1184",
+      "file": "reviewed-study-delhi-kap-2025.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Results 2.1–2.3 and Tables 2–3",
+      "sha256": "34e64f602e1716da2d743e1dcdedfd56eaeaad4cb0590039306d33353f57eda6",
+      "origin": "AI-assisted source/scope review, 2026-12-08, authorised by repository collaborator. Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-08",
+        "scope": "Study findings only, with setting, year, denominator and observational limits; no diagnosis or symptom-to-antibiotic rules.",
+        "catalogId": "study-delhi-kap-2025",
+        "method": "AI-assisted review against identified publisher text",
+        "clinicalApproval": false
+      }
+    },
+    {
+      "id": "reviewed-study-tn-caregivers-onehealth-2026",
+      "title": "Tamil Nadu caregiver One Health study (project summary)",
+      "publisher": "BMJ Open 16(5):e112630; Charan K, et al. DOI 10.1136/bmjopen-2025-112630",
+      "url": "https://bmjopen.bmj.com/content/16/5/e112630",
+      "file": "reviewed-study-tn-caregivers-onehealth-2026.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Publisher abstract: Design, Setting, Participants, Results and Conclusions (2026)",
+      "sha256": "a83926bb51b794ef777e2d15be2bd74654f644428422fde79866d6b07bf70cf8",
+      "origin": "AI-assisted source/scope review, 2026-12-08, authorised by repository collaborator. Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-08",
+        "scope": "Publisher abstract only; full-text review was unavailable. Restricted to study design and reported themes, with explicit limits.",
+        "catalogId": "study-tn-caregivers-onehealth-2026",
+        "method": "AI-assisted review against identified publisher text",
+        "clinicalApproval": false
+      }
+    },
+    {
+      "id": "reviewed-study-haryana-social-determinants-2017",
+      "title": "Haryana antibiotic-use access barriers study (project summary)",
+      "publisher": "BMC Public Health 17:333; Barker AK, et al. DOI 10.1186/s12889-017-4261-4",
+      "url": "https://link.springer.com/article/10.1186/s12889-017-4261-4",
+      "file": "reviewed-study-haryana-social-determinants-2017.md",
+      "approved": true,
+      "provenance": "reviewed-source-summary",
+      "sourceLocation": "Abstract: Methods, Results and Conclusions",
+      "sha256": "edca61320b1930cbb0cac482acfe9b02e1d63f4b58eeea0a88d86ced16082200",
+      "origin": "AI-assisted source/scope review, 2026-12-08, authorised by repository collaborator. Summary only; not a full-document or clinical approval. See knowledge/REVIEW.md.",
+      "review": {
+        "date": "2026-12-08",
+        "scope": "Abstract-level findings and access barriers only; retained sample-size and generalisability limits.",
+        "catalogId": "study-haryana-social-determinants-2017",
+        "method": "AI-assisted review against identified publisher text",
+        "clinicalApproval": false
+      }
     }
   ]
 }
+

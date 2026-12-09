@@ -178,6 +178,9 @@ def _system(draft: Dict[str, Any], requested_count: int, operation: str) -> str:
         "or identify the answer in the explanation field beyond a concise rationale after the question. Each item needs an "
         "exact quote of at least 20 characters from a source returned by search_sources. Keep questions, options, and "
         "explanations short. ASHA will review semantic grounding; exact quote checks only verify quotation. "
+        "Sources marked reviewed-source-summary are project paraphrases, not verbatim publisher text. "
+        "Do not describe them as government-approved or clinically approved. Preserve study dates, populations "
+        "and limitations, and never present surveyed misconceptions as correct behaviour. "
         f"Operation: {operation}. Topic={draft['topic']}. Language={draft['lang']}. "
         f"Difficulty={draft['difficulty']}. Requested total={draft['questionCount']}.{demo}"
     )
@@ -755,3 +758,4 @@ async def submit_attempt(attempt_id: str, answers: List[Dict[str, int]]) -> Dict
         attempt["status"] = "COMPLETED"
         _save_attempt(attempt)
         return _public_attempt(attempt)
+
