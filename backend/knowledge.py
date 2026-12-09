@@ -251,6 +251,10 @@ def _load_external() -> tuple[list[dict[str, Any]], list[dict[str, str]], list[s
                 raise ValueError("provenance must be a non-empty string")
             path = _approved_path(item.get("file"))
             raw = path.read_bytes()
+            if path.suffix.lower() != ".pdf":
+                # Hash text with LF line endings. Git for Windows checks text out with CRLF by default,
+                # which would otherwise break every sha256-bound approval on Windows machines.
+                raw = raw.replace(b"\r\n", b"\n")
             content_hash = hashlib.sha256(raw).hexdigest()
             expected_hash = item.get("sha256")
             if provenance == "reviewed-source-summary" and expected_hash is None:

@@ -1,0 +1,4 @@
+# Approved knowledge documents are bound to a sha256 of their exact text (see backend/knowledge/REVIEW.md).
+# Keep LF line endings on every checkout so Windows machines do not change the bytes that were approved.
+backend/knowledge/documents/*.md text eol=lf
+backend/knowledge/documents/*.txt text eol=lf
