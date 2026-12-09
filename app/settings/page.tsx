@@ -43,7 +43,7 @@ export default function SettingsPage() {
         <div className="card mb-4" style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Link className="btn btn-primary" href="/quiz-builder">Prepare and review quiz batches →</Link>
           <Link className="btn btn-outline" href="/quiz">Browse published quizzes →</Link>
-          <Link className="btn btn-outline" href="/agent-session">Optional agent-led learning sessions →</Link>
+          <Link className="btn btn-outline" href="/agent-session">Experimental: single-agent session →</Link>
         </div>
 
         {/* Display preferences: saved in this browser and used on every page */}

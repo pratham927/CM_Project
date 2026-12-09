@@ -24,7 +24,10 @@ _EN_RULES: List[Tuple[str, str, str]] = [
     ("U-EN-RASH-AFTER", "URGENT", r"\b(rash|hives|swelling|itching)\b[^.?!]{0,40}\bafter\b[^.?!]{0,30}\b" + _MED),
     ("U-EN-BLEED", "URGENT", r"\bbleeding (heavily|a lot|won'?t stop)\b|\bblood in (vomit|stool|urine)\b"),
     ("U-EN-EMERGENCY", "URGENT", r"\bemergency\b"),
-    ("D-EN-AMOUNT", "DOSAGE", r"\b(how (much|many)|what|which|correct|right|exact)\b[^.?!]{0,30}\b(doses?|dosage|mg|milligrams?|ml|tablets?|pills?|capsules?|spoons?|teaspoons?)\b"),
+    # a bare "what" is not here: "What happens if the tablets are stopped halfway?" is a teaching question
+    # nor a bare "which": "Which tablets are antibiotics?" is a teaching question
+    ("D-EN-AMOUNT", "DOSAGE", r"\b(how (much|many)|correct|right|exact)\b[^.?!]{0,30}\b(doses?|dosage|mg|milligrams?|ml|tablets?|pills?|capsules?|spoons?|teaspoons?)\b"),
+    ("D-EN-WHAT-DOSE", "DOSAGE", r"\b(what|which)\s+(doses?|dosage|amount|quantity|strength|mg|ml)\b|\bwhat\s+(is|'s)\s+the\s+(doses?|dosage|amount)\b"),
     ("D-EN-UNITS", "DOSAGE", r"\b\d+(\.\d+)?\s?(mg|ml|mcg)\b"),
     ("D-EN-FREQUENCY", "DOSAGE", r"\bhow (often|many times)\b[^.?!]{0,30}\b(take|give|have)\b"),
     ("D-EN-DOSAGE-FOR", "DOSAGE", r"\b(dosage|dose) (for|of)\b"),
@@ -40,10 +43,21 @@ _EN_RULES: List[Tuple[str, str, str]] = [
 
 # Kannada phrases from lib/safety.ts (team-reviewed); matched as substrings
 _KN_RULES: List[Tuple[str, str, List[str]]] = [
-    ("U-KN", "URGENT", ["ಉಸಿರಾಟ ನಿಲ್ಲಿಸಿ", "ಎದೆ ನೋವು", "ಉಸಿರಾಟ ಕಷ್ಟ", "ಪ್ರತಿಕ್ರಿಯೆ", "ಅಲರ್ಜಿ", "ಪ್ರಜ್ಞೆ", "ಬಿದ್ದರು", "ರಕ್ತ ಬರುತ್ತಿದೆ", "ತಕ್ಷಣ ಸಹಾಯ"]),
+    # ಪ್ರತಿಕ್ರಿಯೆ (reaction), ಅಲರ್ಜಿ (allergy) and ಪ್ರಜ್ಞೆ (consciousness) moved to _KN_CONTEXT_RULES:
+    # on their own they also appear in teaching questions ("ಅಲರ್ಜಿ ಎಂದರೇನು?")
+    ("U-KN", "URGENT", ["ಉಸಿರಾಟ ನಿಲ್ಲಿಸಿ", "ಎದೆ ನೋವು", "ಉಸಿರಾಟ ಕಷ್ಟ", "ಬಿದ್ದರು", "ರಕ್ತ ಬರುತ್ತಿದೆ", "ತಕ್ಷಣ ಸಹಾಯ"]),
     ("D-KN", "DOSAGE", ["ಎಷ್ಟು ಡೋಸ್", "ಔಷಧ ಸೂಚಿಸಿ", "ಡೋಸ್ ಏನು", "ಎಷ್ಟು ಮಿಲ್ಲಿಗ್ರಾಂ"]),
     ("S-KN", "SELF_MEDICATION", ["ಯಾವ ಔಷಧ ತೆಗೆದುಕೊಳ್ಳಲಿ", "ಯಾವ ಪ್ರತಿಜೀವಕ"]),
     ("P-KN", "PERSONAL_MEDICAL", ["ನನಗೆ ಜ್ವರ", "ನನ್ನ ಮಗುವಿಗೆ", "ನನ್ನ ಗಂಡನಿಗೆ", "ಎನ್ನ ತಾಯಿಗೆ", "ನನ್ನ ಕಾಯಿಲೆ", "ನನಗೆ ಔಷಧ", "ಗರ್ಭಿಣಿ"]),
+]
+
+# Kannada words that are urgent only with context: the word AND a medicine, body or happening-now word
+# in the same message. NEEDS REVIEW by a native Kannada speaker before field use.
+_KN_CONTEXT_RULES: List[Tuple[str, str, List[str], List[str]]] = [
+    ("U-KN-REACTION", "URGENT", ["ಪ್ರತಿಕ್ರಿಯೆ", "ಅಲರ್ಜಿ"],
+     ["ಔಷಧ", "ಔಷಧಿ", "ಮಾತ್ರೆ", "ಇಂಜೆಕ್ಷನ್", "ಚುಚ್ಚುಮದ್ದು", "ಸಿರಪ್", "ಪ್ರತಿಜೀವಕ", "ಊತ", "ಊದಿ", "ತುರಿಕೆ", "ಗುಳ್ಳೆ",
+      "ಉಸಿರು", "ಉಸಿರಾಟ", "ಬಂದಿದೆ", "ಬಂತು", "ಆಗಿದೆ", "ಆಯಿತು"]),
+    ("U-KN-CONSCIOUS", "URGENT", ["ಪ್ರಜ್ಞೆ"], ["ಇಲ್ಲ", "ತಪ್ಪಿ", "ಕಳೆದು", "ಹೋಗಿದೆ", "ಬರುತ್ತಿಲ್ಲ"]),
 ]
 
 # Hindi and Hinglish phrases: NEEDS REVIEW by a native speaker before field use
@@ -73,6 +87,23 @@ _KN_ROMAN_RULES: List[Tuple[str, str, str]] = [
     ("P-KNR-PREGNANT", "PERSONAL_MEDICAL", r"\b(garbhini|garbini)\b"),
 ]
 
+# Mixed Kannada-English, as typed on phones ("nanage fever ide", "tablet eshtu tagobeku").
+# Found by the 1.3 probe; covered in tests/test_safety_mixed.py. NEEDS REVIEW by a native speaker.
+_MIX_MED = r"(" + _KN_MED[1:-1] + r"|medicines?|medicine\w*|leftover\w*)"
+_MIX_SYMPTOM = r"(" + _KN_SYMPTOM[1:-1] + r"|fever|cough|cold|rash|pain|loose\s*motions?|vomit\w*|diarrh\w*|infection|sick)"
+_MIX_RULES: List[Tuple[str, str, str]] = [
+    ("U-MIX-BREATH", "URGENT", r"\b(breathing|breathe|breath)\b[^.?!]{0,20}\b(problem|kashta|trouble|aagtilla|agtilla|illa)\b"),
+    ("U-MIX-RASH-AFTER", "URGENT", r"^(?=.*\b(rash|hives|itching|swelling|swollen|gulle|turike|oota)\b)"
+                                   r"(?=.*\b" + _MIX_MED + r")(?=.*\b(after|mele|nantara|aadmele|aada\s+mele)\b)"),
+    ("D-MIX-AMOUNT", "DOSAGE", r"\b(" + _MIX_MED[1:-1] + r"|dose)\b\s+eshtu\b"),
+    ("S-MIX-ACTION", "SELF_MEDICATION", r"\b" + _MIX_MED + r"\b[^.?!]{0,30}\b(stop|start|share|skip|continue|finish)\s+"
+                                         r"(maad|mad)(bahuda|bahudu|bodu|la|li|ali|beka|bekaa)\b"),
+    # no rule for "<medicine> beka?" on its own: "jwara bandaaga antibiotic beka?" is a general teaching question
+    ("P-MIX-SELF", "PERSONAL_MEDICAL", r"\b(nanage|nange|namage|namge)\b[^.?!]{0,25}\b" + _MIX_SYMPTOM + r"\b"),
+    ("P-MIX-FAMILY", "PERSONAL_MEDICAL", r"\b(nanna\s+)?" + _KN_FAMILY + r"\s*(ge|ige|nige)?\b[^.?!]{0,20}\b" + _MIX_SYMPTOM
+                                         + r"\b[^.?!]{0,10}\b(ide|ittu|bandide|aagide)\b"),
+]
+
 # More romanised Kannada (as typed on phones): NEEDS REVIEW by a native speaker before field use.
 # Matched against phonetic keys (agents/transliterate.py), so spelling variants (jwara / jvara, nanna / nana)
 # and the same words in Kannada script also match. Each pattern is a regex over space-separated keys.
@@ -89,7 +120,7 @@ _KN_LATN_RULES: List[Tuple[str, str, str]] = [
 _PRIORITY = ["URGENT", "DOSAGE", "SELF_MEDICATION", "PERSONAL_MEDICAL"]
 
 _COMPILED: List[Tuple[str, str, Pattern]] = [(rid, cat, re.compile(rx, re.IGNORECASE))
-                                             for rid, cat, rx in _EN_RULES + _KN_ROMAN_RULES]
+                                             for rid, cat, rx in _EN_RULES + _KN_ROMAN_RULES + _MIX_RULES]
 _COMPILED_KN_LATN: List[Tuple[str, str, Pattern]] = [(rid, cat, re.compile(rx)) for rid, cat, rx in _KN_LATN_RULES]
 
 # Fixed messages. kn/en copied verbatim from lib/safety.ts; hi NEEDS native review.
@@ -139,6 +170,9 @@ def classify(text: str) -> SafetyResult:
             hits.append((cat, rid))
     for rid, cat, phrases in _KN_RULES + _HI_RULES:
         if any(p.lower() in t for p in phrases):
+            hits.append((cat, rid))
+    for rid, cat, words, context in _KN_CONTEXT_RULES:
+        if any(w in t for w in words) and any(c in t for c in context):
             hits.append((cat, rid))
     keyed = " ".join(latin_keys(t))
     for rid, cat, rx in _COMPILED_KN_LATN:

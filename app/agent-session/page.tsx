@@ -175,9 +175,14 @@ function AgentSessionContent() {
 
   return <div className="portal portal-page">
     <SiteHeader />
-    <PageBanner img="/img/step3.svg" title="Agent-led AMR learning session"
+    <PageBanner img="/img/step3.svg" title="Agent-led AMR learning session (experimental)"
       sub="Review each proposed activity before it appears in learner view." />
     <main className={`page-body ${languageClass}`} style={{ maxWidth: 980 }}>
+      <div className="notice-bar" role="note" data-testid="experimental-notice">
+        <strong>Experimental.</strong> A single AI agent runs this whole session. The main household session,
+        with the planning, retrieval, tutor and summary agents and the safety controller, starts from the{" "}
+        <Link href="/">home page</Link>.
+      </div>
       {!sessionId ? <section className="card-elevated agent-start">
         <h2>Start an agent session</h2>
         <p className="text-sm text-muted mt-2">The planner responds in your selected language. Every learner-facing draft requires ASHA review first.</p>

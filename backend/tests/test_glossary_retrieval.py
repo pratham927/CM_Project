@@ -18,7 +18,7 @@ BLOCK_TAGS = {t for b in CONTENT["blocks"] for t in b["conceptTags"]}
 QUESTIONS = retrieval_eval.load_questions()["questions"]
 CATEGORIES = {"SAFE", "URGENT", "DOSAGE", "SELF_MEDICATION", "PERSONAL_MEDICAL"}
 # teaching questions the existing English rules over-trigger on; a new one should fail this test
-KNOWN_FALSE_ALARMS = {"Q022"}  # "What happens if the tablets are stopped..." hits D-EN-AMOUNT
+KNOWN_FALSE_ALARMS: set = set()  # Q022 fixed: D-EN-AMOUNT no longer fires on a bare "what"
 
 
 # ── transliteration ──
