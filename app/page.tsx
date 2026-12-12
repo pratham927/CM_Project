@@ -8,7 +8,7 @@ import { getDueReviews } from "@/lib/spaced-repetition";
 import { getMySessions, startSession, type MySession } from "@/lib/api-client";
 import { useUser } from "@/lib/auth-client";
 import { useLang, tr } from "@/lib/prefs";
-import { SiteHeader, SiteFooter, KeyMessageTicker } from "@/components/SiteChrome";
+import { SiteHeader, SiteFooter, KeyMessageTicker, Deco } from "@/components/SiteChrome";
 
 const TOPICS: { value: string; kn: string; en: string; hi: string; img: string }[] = [
   { value: "general", kn: "ಸಾಮಾನ್ಯ AMR ಅರಿವು", en: "General AMR awareness", hi: "सामान्य AMR जागरूकता", img: "/img/step3.svg" },
@@ -74,27 +74,27 @@ function HomeContent() {
   const avg = scored.length ? Math.round(scored.reduce((n, s) => n + (s.quizScore ?? 0), 0) / scored.length) : null;
 
   const badges = [
-    { cls: "fb1", icon: "🔤", bg: "#e3eefc", label: L("ಕನ್ನಡ-ಮೊದಲ", "Kannada-first", "कन्नड़-प्रथम") },
-    { cls: "fb2", icon: "🎙️", bg: "#fde2e4", label: L("ಧ್ವನಿ ಬೆಂಬಲ", "Voice support", "वॉयस सपोर्ट") },
-    { cls: "fb3", icon: "🛡️", bg: "#d8f3dc", label: L("ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆ", "Safety-checked", "सुरक्षा जांच") },
-    { cls: "fb4", icon: "🤖", bg: "#fff3cd", label: L("4 ತಜ್ಞ ಏಜೆಂಟ್", "4 specialist agents", "4 विशेषज्ञ एजेंट") },
+    { cls: "fb1", icon: "🔤", bg: "#dcf1f0", label: L("ಕನ್ನಡ-ಮೊದಲ", "Kannada-first", "कन्नड़-प्रथम") },
+    { cls: "fb2", icon: "🎙️", bg: "#fde9d4", label: L("ಧ್ವನಿ ಬೆಂಬಲ", "Voice support", "वॉयस सपोर्ट") },
+    { cls: "fb3", icon: "🛡️", bg: "#e3f1df", label: L("ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆ", "Safety-checked", "सुरक्षा जांच") },
+    { cls: "fb4", icon: "🤖", bg: "#f6e5d9", label: L("4 ತಜ್ಞ ಏಜೆಂಟ್", "4 specialist agents", "4 विशेषज्ञ एजेंट") },
   ];
 
   // Figure 1 of the proposal
   const steps = [
-    { c: "#6a4c93", img: "/img/step1.svg", title: L("ಯೋಜನಾ ಏಜೆಂಟ್", "Planning agent", "योजना एजेंट"),
+    { c: "#2e8a7f", img: "/img/step1.svg", title: L("ಯೋಜನಾ ಏಜೆಂಟ್", "Planning agent", "योजना एजेंट"),
       text: L("ವಿಷಯ, ಸಮಯ ಮತ್ತು ಹಿಂದಿನ ಕೊರತೆಗಳಿಗೆ ತಕ್ಕಂತೆ ಅನುಮೋದಿತ ಪಾಠಗಳಿಂದ ಯೋಜನೆ ರಚಿಸುತ್ತದೆ.",
               "Builds a lesson plan from approved lessons for the topic, time and earlier gaps.",
               "विषय, समय और पिछली कमियों के अनुसार स्वीकृत पाठों से योजना बनाता है।") },
-    { c: "#e07a2f", img: "/img/step2.svg", title: L("ASHA ಪರಿಶೀಲನೆ", "ASHA reviews", "ASHA समीक्षा"),
+    { c: "#f0913a", img: "/img/step2.svg", title: L("ASHA ಪರಿಶೀಲನೆ", "ASHA reviews", "ASHA समीक्षा"),
       text: L("ASHA ಕಾರ್ಯಕರ್ತೆ ಯೋಜನೆಯನ್ನು ಅನುಮೋದಿಸುತ್ತಾರೆ ಅಥವಾ ತಿರಸ್ಕರಿಸುತ್ತಾರೆ.",
               "The ASHA worker approves or rejects the plan before anything is taught.",
               "कुछ भी सिखाने से पहले ASHA योजना को स्वीकृत या अस्वीकार करती हैं।") },
-    { c: "#1d3557", img: "/img/step3.svg", title: L("ಶಿಕ್ಷಕ + ಹುಡುಕಾಟ ಏಜೆಂಟ್", "Tutor + retrieval agents", "ट्यूटर + पुनर्प्राप्ति एजेंट"),
+    { c: "#5c9f6d", img: "/img/step3.svg", title: L("ಶಿಕ್ಷಕ + ಹುಡುಕಾಟ ಏಜೆಂಟ್", "Tutor + retrieval agents", "ट्यूटर + पुनर्प्राप्ति एजेंट"),
       text: L("ಪಾಠ ಮತ್ತು ರಸಪ್ರಶ್ನೆ; ತಪ್ಪು ಉತ್ತರಗಳಿಗೆ ಅನುಮೋದಿತ ಪುನರ್ಬಲನ. ಅಂಕ ಸ್ಥಿರ ನಿಯಮಗಳಿಂದ.",
               "Lesson and checkpoint quiz; wrong answers get approved reinforcement. Fixed rules score.",
               "पाठ और प्रश्नोत्तरी; गलत उत्तरों पर स्वीकृत सामग्री। स्कोर तय नियमों से।") },
-    { c: "#2d6a4f", img: "/img/step4.svg", title: L("ಸಾರಾಂಶ ಏಜೆಂಟ್", "Summary agent", "सारांश एजेंट"),
+    { c: "#b0623a", img: "/img/step4.svg", title: L("ಸಾರಾಂಶ ಏಜೆಂಟ್", "Summary agent", "सारांश एजेंट"),
       text: L("ಕಲಿತದ್ದು, ಉಳಿದ ಕೊರತೆಗಳು ಮತ್ತು ಮುಂದಿನ ಭೇಟಿಯ ಸಲಹೆ ಮೇಲ್ವಿಚಾರಕರಿಗೆ ತಲುಪುತ್ತದೆ.",
               "What was learned, open gaps and a next-visit suggestion reach the supervisor.",
               "क्या सीखा, बची कमियां और अगली मुलाकात का सुझाव पर्यवेक्षक तक पहुंचता है।") },
@@ -115,9 +115,15 @@ function HomeContent() {
 
         {/* Hero */}
         <section className="hero2">
+          <Deco kind="tablet" className="deco-hero-tablet" />
+          <Deco kind="capsule-yellow" className="deco-hero-capsule" />
           <div className="wrap hero2-grid">
-            <div>
-              <span className="chip"><span>🌿</span><span className={fk}>{L("ಆರೋಗ್ಯ ಶಿಕ್ಷಣ ಅಪ್ • AMR ಜಾಗೃತಿ", "Health education app • AMR awareness", "स्वास्थ्य शिक्षा ऐप • AMR जागरूकता")}</span></span>
+            <div className="hero2-text">
+              <span className="chip">
+                <span className="chip-bubbles" aria-hidden="true"><i>ಕ</i><i>En</i><i>हि</i></span>
+                <span className="chip-dot" aria-hidden="true" />
+                <span className={fk}>{L("ಆರೋಗ್ಯ ಶಿಕ್ಷಣ ಅಪ್ • AMR ಜಾಗೃತಿ", "Health education app • AMR awareness", "स्वास्थ्य शिक्षा ऐप • AMR जागरूकता")}</span>
+              </span>
               <h1 className={fk}>{L("ಒಂದೊಂದೇ ಮನೆಯಲ್ಲಿ AMR ಅರಿವು", "Bridging the AMR awareness gap, one household at a time", "हर घर तक AMR जागरूकता")}</h1>
               <p className={fk}>{L("ASHA ಕಾರ್ಯಕರ್ತೆಯರು ಮನೆ ಭೇಟಿಯಲ್ಲಿ ಚಿಕ್ಕ, ಸಂವಾದಾತ್ಮಕ AMR ಅಧಿವೇಶನ ನಡೆಸಲು ಸಹಾಯ ಮಾಡುವ ಬಹು-ಏಜೆಂಟ್, ಕನ್ನಡ-ಮೊದಲ ಅಪ್.",
                 "A multi-agent, Kannada-first app that helps ASHA workers run short, interactive AMR sessions during household visits.",
@@ -133,8 +139,10 @@ function HomeContent() {
               </div>
             </div>
             <div className="hero-art">
+              <span className="hero-glow" aria-hidden="true" />
+              <span className="hero-ring" aria-hidden="true" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/hero.svg" alt={L("ಮನೆಗೆ ಭೇಟಿ ನೀಡಿದ ASHA ಕಾರ್ಯಕರ್ತೆ", "An ASHA worker visiting a mother and child at home", "घर पर मां और बच्चे से मिलती ASHA कार्यकर्ता")} />
+              <img src="/img/asha-hero.png" alt={L("ಟ್ಯಾಬ್ಲೆಟ್ ಹಿಡಿದ ASHA ಕಾರ್ಯಕರ್ತೆ ಮತ್ತು ಪುಸ್ತಕ ಹಿಡಿದ ಹುಡುಗಿ", "An ASHA worker holding a health tablet, beside a girl with a book", "हेल्थ टैबलेट लिए ASHA कार्यकर्ता और किताब लिए एक लड़की")} />
               {badges.map((b) => (
                 <div key={b.cls} className={`float-badge ${b.cls} ${fk}`}><span className="fb-icon" style={{ background: b.bg }}>{b.icon}</span>{b.label}</div>
               ))}
@@ -234,21 +242,21 @@ function HomeContent() {
                   <img src="/img/step1.svg" alt="" />
                   <h3 className={fk}>👩‍⚕️ {L("ASHA ಕಾರ್ಯಕರ್ತೆ", "ASHA worker", "ASHA कार्यकर्ता")}</h3>
                   <p className={fk}>{L("ಸೈನ್ ಇನ್ ಮಾಡಿ ಮನೆ ಅಧಿವೇಶನ ನಡೆಸಿ, ರಸಪ್ರಶ್ನೆ ಸಿದ್ಧಪಡಿಸಿ, ಭೇಟಿ ದಾಖಲಿಸಿ.", "Sign in to run household sessions, prepare quizzes and log visits.", "साइन इन करके सत्र चलाएं, प्रश्नोत्तरी बनाएं, दौरे दर्ज करें।")}</p>
-                  <span className="go">→</span>
+                  <span className="go" aria-hidden="true">↗</span>
                 </Link>
                 <Link href="/login?next=/dashboard" className="service-card">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/img/step4.svg" alt="" />
                   <h3 className={fk}>🧑‍💼 {L("ಮೇಲ್ವಿಚಾರಕ", "Supervisor", "पर्यवेक्षक")}</h3>
                   <p className={fk}>{L("ಸೈನ್ ಇನ್ ಮಾಡಿ ಎಲ್ಲಾ ಅಧಿವೇಶನಗಳು, ಭೇಟಿಗಳು ಮತ್ತು ರೆಫರಲ್‌ಗಳನ್ನು ನೋಡಿ.", "Sign in to see all sessions, visits and referrals.", "साइन इन करके सभी सत्र, दौरे और रेफरल देखें।")}</p>
-                  <span className="go">→</span>
+                  <span className="go" aria-hidden="true">↗</span>
                 </Link>
                 <Link href="/quiz" className="service-card">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/img/m5.svg" alt="" />
                   <h3 className={fk}>🏠 {L("ಕುಟುಂಬದ ಸದಸ್ಯರು", "Household member", "परिवार के सदस्य")}</h3>
                   <p className={fk}>{L("ಖಾತೆ ಬೇಕಿಲ್ಲ: ASHA ಕೊಟ್ಟ ರಸಪ್ರಶ್ನೆ ತೆಗೆದುಕೊಳ್ಳಿ ಅಥವಾ ಪಾಠಗಳನ್ನು ಓದಿ.", "No account needed: take the quiz your ASHA shared, or read the lessons.", "खाते की ज़रूरत नहीं: ASHA की दी प्रश्नोत्तरी दें या पाठ पढ़ें।")}</p>
-                  <span className="go">→</span>
+                  <span className="go" aria-hidden="true">↗</span>
                 </Link>
               </div>
             </div>
@@ -257,6 +265,7 @@ function HomeContent() {
 
         {/* How a session works (proposal Figure 1) */}
         <section className="section alt">
+          <Deco kind="capsule-red" className="deco-steps" />
           <div className="wrap">
             <h2 className={`section-title ${fk}`}>{L("ಅಧಿವೇಶನ ಹೇಗೆ ನಡೆಯುತ್ತದೆ", "How a session works", "सत्र कैसे चलता है")}</h2>
             <p className={`section-sub ${fk}`}>{L("ನಾಲ್ಕು ತಜ್ಞ ಏಜೆಂಟ್‌ಗಳು; ಸ್ಥಿರ ನಿಯಮಗಳ ಸುರಕ್ಷತಾ ನಿಯಂತ್ರಕ ಪ್ರತಿ ಪ್ರಶ್ನೆಯನ್ನು ಮೊದಲು ಪರಿಶೀಲಿಸುತ್ತದೆ.",
@@ -276,7 +285,8 @@ function HomeContent() {
         </section>
 
         {/* Helplines */}
-        <section className="section">
+        <section className="section section-help">
+          <Deco kind="tablet" className="deco-help" />
           <div className="wrap">
             <h2 className={`section-title ${fk}`}>{L("ತಕ್ಷಣ ಸಹಾಯ ಬೇಕೆ?", "Need help now?", "अभी मदद चाहिए?")}</h2>
             <div className="help-grid" style={{ marginTop: 24 }}>

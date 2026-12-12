@@ -35,7 +35,7 @@ function navFor(user: User | null | undefined): NavItem[] {
   return NAV_PUBLIC;
 }
 
-// white utility bar + green navigation bar, as on government health portals
+// one floating glass bar: brand, pill navigation and the text-size / language / sign-in tools
 export function SiteHeader() {
   const [lang, setLang] = useLang();
   const [size, setSize] = useTextSize();
@@ -53,15 +53,29 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <div className="topbar">
-        <div className="topbar-inner">
+      <div className="header-shell">
           <Link href="/" className="brand" aria-label="AMR Jagruti home">
-            <span className="brand-mark">A</span>
+            <span className="brand-mark">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/logo-a-white.png" alt="" />
+            </span>
             <span>
               <span className="brand-name">AMR ಜಾಗೃತಿ <span className="brand-name-en">AMR Jagruti</span></span>
               <span className={`brand-tag ${lang === "kn" ? "kn" : ""}`}>{t("ASHA ನೇತೃತ್ವದ AMR ಶಿಕ್ಷಣ", "ASHA-led AMR education", "ASHA के नेतृत्व में AMR शिक्षा")}</span>
             </span>
           </Link>
+          <nav className="navbar" aria-label="Main">
+            <div className="navbar-inner">
+              {nav.map((n) => {
+                const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
+                return (
+                  <Link key={n.href} href={n.href} className={`nav-link ${active ? "active" : ""} ${lang === "kn" ? "kn" : ""}`} aria-current={active ? "page" : undefined}>
+                    {t(...n.label)}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
           <div className="topbar-tools">
             <div className="seg" role="group" aria-label={t("ಅಕ್ಷರ ಗಾತ್ರ", "Text size", "अक्षर आकार")}>
               {(["sm", "md", "lg"] as const).map((s) => (
@@ -79,29 +93,17 @@ export function SiteHeader() {
               ))}
             </div>
             {user === null && (
-              <Link id="sign-in-link" href="/login" className="pill-btn">{t("ಸೈನ್ ಇನ್", "Sign in", "साइन इन")}</Link>
+              <Link id="sign-in-link" href="/login" className="pill-btn pill-btn-dark">{t("ಸೈನ್ ಇನ್", "Sign in", "साइन इन")} <span className="pill-arrow" aria-hidden="true">›</span></Link>
             )}
             {user && (
               <span className="user-chip" title={user.username}>
-                <span className="hide-sm">{user.role === "asha" ? "👩‍⚕️" : "🧑‍💼"} {user.name}</span>
+                <span className="user-avatar" aria-hidden="true">{user.role === "asha" ? "👩‍⚕️" : "🧑‍💼"}</span>
+                <span className="hide-sm">{user.name}</span>
                 <button id="sign-out-btn" className="pill-btn" onClick={signOut}>{t("ಸೈನ್ ಔಟ್", "Sign out", "साइन आउट")}</button>
               </span>
             )}
           </div>
-        </div>
       </div>
-      <nav className="navbar" aria-label="Main">
-        <div className="navbar-inner">
-          {nav.map((n) => {
-            const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
-            return (
-              <Link key={n.href} href={n.href} className={`nav-link ${active ? "active" : ""} ${lang === "kn" ? "kn" : ""}`} aria-current={active ? "page" : undefined}>
-                {t(...n.label)}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
     </header>
   );
 }
@@ -136,7 +138,13 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-grid">
         <div>
-          <div className="footer-brand"><span className="brand-mark">A</span> AMR ಜಾಗೃತಿ</div>
+          <div className="footer-brand">
+            <span className="brand-mark">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/logo-a-white.png" alt="" />
+            </span>
+            AMR ಜಾಗೃತಿ
+          </div>
           <p className={fk}>{t(
             "ASHA ಕಾರ್ಯಕರ್ತೆಯರು ಮನೆ ಭೇಟಿಯ ಸಮಯದಲ್ಲಿ ಚಿಕ್ಕ AMR ಶಿಕ್ಷಣ ಅಧಿವೇಶನ ನಡೆಸಲು ಸಹಾಯ ಮಾಡುವ ಕನ್ನಡ-ಮೊದಲ ಅಪ್.",
             "A Kannada-first app that helps ASHA workers run short AMR education sessions during household visits.",
@@ -171,6 +179,12 @@ export function SiteFooter() {
   );
 }
 
+// decorative pill / tablet that sways gently in empty space; hidden from screen readers
+export function Deco({ kind, className }: { kind: "tablet" | "capsule-yellow" | "capsule-red"; className: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/img/deco-${kind}.png`} alt="" aria-hidden="true" className={`deco ${className}`} />;
+}
+
 // illustrated title banner used at the top of inner pages
 export function PageBanner({ img, title, sub, children }: { img: string; title: string; sub?: string; children?: React.ReactNode }) {
   const [lang] = useLang();
@@ -178,6 +192,7 @@ export function PageBanner({ img, title, sub, children }: { img: string; title: 
   return (
     <section className="page-banner">
       <div className="wrap page-banner-inner">
+        <Deco kind="capsule-yellow" className="deco-banner" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={img} alt="" className="page-banner-img" />
         <div className="page-banner-text">
